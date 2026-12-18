@@ -1115,7 +1115,7 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #splashNav button:active{color:var(--text)}
 @keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #splash.again img,#splash.again #splashNav button{animation:none;opacity:1}
-#homeBtn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#homeBtn{flex:0 0 20px;width:20px;height:34px;margin:0 3px 4px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeBtn:active{color:var(--nav-on)}
 #homeBtn svg{width:19px;height:19px;display:block}
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button{animation:none;opacity:1}}
@@ -1123,10 +1123,10 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 <div id="splash"><img src="icon-512.png" alt="Qfrench"><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
 Array.prototype.forEach.call(s.querySelectorAll("button"),function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-go"));if(t)t.click();window.scrollTo(0,0);s.classList.add("out");setTimeout(function(){if(s.classList.contains("out"))s.hidden=true},400)}});
-var box=document.getElementById("sndBox");if(box){var h=document.createElement("button");h.id="homeBtn";h.type="button";h.setAttribute("aria-label","Home");
+var box=document.getElementById("navRow");if(box){var h=document.createElement("button");h.id="homeBtn";h.type="button";h.setAttribute("aria-label","Home");
 h.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
 h.onclick=function(){try{if(window.QF&&window.QF.hush)window.QF.hush()}catch(e){}["vSheet","libSheet"].forEach(function(i){var x=document.getElementById(i);if(x)x.hidden=true});if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();s.classList.add("again");s.hidden=false;void s.offsetWidth;s.classList.remove("out")};
-box.appendChild(h)}})();</script>
+box.insertBefore(h,box.firstChild)}})();</script>
 <script>
 (function(){
 var el=document.getElementById("offl");function say(m){if(el)el.textContent=m}
