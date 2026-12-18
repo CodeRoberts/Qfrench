@@ -189,6 +189,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <div id="vlist"></div>
 </div>
 <div id="vSheet" hidden><div id="vCard" role="dialog" aria-label="Conjugations"></div></div>
+<div id="libSheet" hidden><div id="libCard" role="dialog" aria-label="Library"><p class="lh">Library</p><div id="libList"></div></div></div>
 <div id="storiesV" hidden>
 
 <style>
@@ -215,7 +216,7 @@ h1{font-size:21px;font-weight:500;margin:6px 0 0}
 #toQuiz{margin-top:6px}
 </style>
 <section id="storyV">
-<div class="trow"><div class="tpick"><h1 id="title" lang="fr"></h1><select id="pick" aria-label="Choose a story"></select></div><button id="gen" class="btn pri small" hidden>New story</button></div>
+<div class="trow"><div class="tpick"><h1 id="title" lang="fr"></h1><select id="pick" aria-label="Choose a story"></select></div><button id="gen" class="btn pri small" hidden>New story</button><button id="lib" class="btn pri small" hidden>Library</button></div>
 <p id="hintT" class="shint">Tap a paragraph to flip it to English</p>
 <div class="sacts"><button id="voiceBtn" hidden></button><button id="flipAll">Flip all</button><button id="toQuiz2">Quiz</button></div>
 <div id="paras"></div>
@@ -357,6 +358,13 @@ h1{text-wrap:balance;margin:2px 0 0}
 .shint,#fcTip,#vCard .x{color:var(--nav);font-size:12px}
 #cjCard.live{border-radius:16px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .card.say{outline:2px solid var(--sand-d);outline-offset:2px}
+#libSheet{position:fixed;inset:0;z-index:20;background:rgba(30,24,16,.42);display:flex;align-items:center;justify-content:center;padding:28px 14px}
+#libCard{width:100%;max-width:440px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);color:var(--text);border-radius:16px;border:1px solid var(--hair);box-shadow:var(--lift);padding:12px 16px 8px}
+#libCard .lh{font-family:var(--ui);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--nav);margin:0 0 4px}
+#libCard .lrow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);border-radius:0;box-shadow:none;padding:13px 2px;margin:0;min-height:0;font-family:var(--study);font-size:19px;line-height:1.25;color:var(--text);cursor:pointer}
+#libCard .lrow.on{color:var(--accent);font-style:italic}
+#storiesV.haslib .tpick select{display:none}
+#storiesV.haslib .tpick h1::after{display:none}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -982,6 +990,17 @@ $("backStory").onclick=function(){view("story")};
 $("toQuiz2").onclick=function(){view("quiz")};
 $("toQuiz").onclick=function(){view("quiz")};
 $("pick").onchange=function(){choose(parseInt($("pick").value,10)||0)};
+var libAt=0;
+function openLib(){
+var box=$("libList");box.textContent="";
+stories.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="lrow"+(i===cur?" on":"");b.lang="fr";b.textContent=s.title;
+b.onclick=function(e){e.stopPropagation();$("libSheet").hidden=true;if(i!==cur)choose(i);else view("story")};box.appendChild(b)});
+libAt=Date.now();$("libSheet").hidden=false;
+var on=box.querySelector(".on");$("libCard").scrollTop=on?Math.max(0,on.offsetTop-120):0;
+}
+$("lib").onclick=openLib;
+$("libSheet").onclick=function(e){if(Date.now()-libAt<400)return;if(e.target===$("libSheet"))$("libSheet").hidden=true};
+if(LIB&&LIB.length){$("lib").hidden=false;$("storiesV").classList.add("haslib");$("pick").disabled=true}
 $("flipAll").onclick=function(){
 var to=side.some(function(x){return x==="fr"})?"en":"fr";
 Array.prototype.forEach.call($("paras").children,function(el,i){if(side[i]!==to)flipPara(el,i)});
@@ -1065,7 +1084,7 @@ if(window.claude&&typeof window.claude.use==="function"){window.claude.use("samp
 (function(){
 var $=function(i){return document.getElementById(i)},V=["cjChoose","cjType","cjFlash"];
 function sec(s){
-$("verbsV").hidden=s!=="verbs";$("listV").hidden=s!=="list";$("storiesV").hidden=s!=="stories";$("vSheet").hidden=true;
+$("verbsV").hidden=s!=="verbs";$("listV").hidden=s!=="list";$("storiesV").hidden=s!=="stories";$("vSheet").hidden=true;$("libSheet").hidden=true;
 $("navStories").className=s==="stories"?"on":"";$("navList").className=s==="list"?"on":"";
 if(s!=="verbs")V.forEach(function(i){$(i).className=""});
 if(window.QF){window.QF.hush();window.QF.place(s!=="list")}
