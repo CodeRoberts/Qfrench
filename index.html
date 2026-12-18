@@ -147,7 +147,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <button id="fcAgain" class="btn">Again</button>
 <button id="fcGot" class="btn pri">Got it</button>
 </div>
-<button id="fcStack" class="btn" disabled>Review stack · 0</button>
+<p class="fc-tip stackrow"><button id="fcStack" type="button" disabled aria-label="Review stack, 0 cards"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect class="c3" x="8.5" y="2.5" width="14" height="10" rx="2"/><rect class="c2" x="6" y="6.5" width="14" height="10" rx="2"/><rect class="c1" x="3.5" y="10.5" width="14" height="10" rx="2"/></svg><span id="fcStackN">0</span></button></p>
 <p class="fc-tip" id="fcTip">Tap the card to flip · hold a French verb for its forms</p>
 <p class="fc-tip" style="margin:0"><button id="voiceBtn2" class="tiplink" hidden></button></p>
 </div>
@@ -373,9 +373,14 @@ h1{text-wrap:balance;margin:2px 0 0}
 #storiesV.haslib .tpick h1::after{display:none}
 #done .btn{font-weight:400;font-size:16px;min-height:42px;margin:0 0 8px}
 #toQuiz2{display:none!important}
-#fcStack{display:block;width:100%;margin:10px 0 0;min-height:40px;font-size:14.5px;font-weight:400}
-#fcStack:disabled{opacity:.45;box-shadow:none;cursor:default}
-#fcStack.on{border-color:var(--accent)}
+.stackrow{margin:12px 0 0;font-style:normal}
+#fcStack{display:inline-flex;align-items:center;gap:7px;background:none;border:0;box-shadow:none;border-radius:10px;padding:8px 14px;margin:0;min-height:40px;color:var(--nav-on);font-family:var(--ui);font-size:15px;font-weight:400;font-style:normal;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fcStack svg{width:28px;height:26px;display:block}
+#fcStack svg rect{fill:var(--card)}
+#fcStack:disabled{color:var(--nav);opacity:.6;cursor:default}
+#fcStack.on{color:var(--accent)}
+#fcStack.on svg rect{fill:var(--sand)}
+#fcStack.on #fcStackN{font-weight:600}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -516,7 +521,7 @@ var stack=[],inStack=false,mainQ=null;
 function skey(c){return c[0]+"|"+c[1]+"|"+c[2]+"|"+(c[3]||0)}
 function saveStack(){try{localStorage.setItem("qf-stack",JSON.stringify(stack))}catch(e){}}
 function loadStack(){try{var a=JSON.parse(localStorage.getItem("qf-stack")||"[]");if(Array.isArray(a))stack=a.filter(function(c){return Array.isArray(c)&&C[c[0]]&&c[1]>=0&&c[1]<6&&ALLT.indexOf(c[2])>=0&&(c[2]!=="imper"||(!IMPSKIP[c[0]]&&[1,3,4].indexOf(c[1])>=0))}).map(function(c){return [c[0],c[1],c[2],(c[3]>0&&ALT[c[0]]&&c[3]<=ALT[c[0]].length)?c[3]:0]})}catch(e){stack=[]}}
-function updStack(){var b=$("fcStack");if(inStack){b.disabled=false;b.textContent="Back to all cards · "+queue.length+" left";b.classList.add("on")}else{b.disabled=!stack.length;b.textContent="Review stack · "+stack.length;b.classList.remove("on")}}
+function updStack(){var b=$("fcStack"),n=inStack?queue.length:stack.length;$("fcStackN").textContent=n;if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Reviewing the stack, "+n+" left. Tap to return to all cards")}else{b.disabled=!n;b.classList.remove("on");b.setAttribute("aria-label","Review stack, "+n+(n===1?" card":" cards"))}}
 function exitStack(){inStack=false;queue=(mainQ&&mainQ.length)?mainQ:deal(12);mainQ=null;refill();show(false)}
 function start(){inStack=false;mainQ=null;again=false;tsel=$("cjTense").value;save();queue=deal(12);total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
 function retry(){again=true;queue=wrong.slice();total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
