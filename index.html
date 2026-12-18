@@ -185,7 +185,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </div>
 </div>
 <div id="listV" hidden>
-<div class="sides" style="margin:0 0 8px"><span>Order</span><div class="modes" role="group" aria-label="List order"><button id="ordFr" class="on">French</button><button id="ordEn">English</button></div></div>
+<div class="sides"><span>Order in</span><div class="modes" role="group" aria-label="List order"><button id="ordFr" class="on">French</button><button id="ordEn">English</button></div></div>
 <p class="shint" style="margin:0 0 6px">Hold a verb to see its conjugations</p>
 <div id="vlist"></div>
 </div>
@@ -417,6 +417,12 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcWrap .sides{gap:5px;margin-top:12px}
 #fcWrap .sides .modes button.on{font-weight:700;color:var(--nav-on)}
 #fcWrap .sides .modes #fcEn::before{margin:0 6px;color:var(--nav)}
+#listV .sides{display:flex;justify-content:center;align-items:baseline;gap:5px;margin:0 0 6px;font-family:var(--ui)}
+#listV .sides,#listV .sides>span,#listV .sides .modes button{font-size:12px;color:var(--nav);line-height:1.35}
+#listV .sides .modes{display:inline-flex;align-items:baseline;gap:0;flex:none;background:none;border:0;box-shadow:none;border-radius:0;padding:0;overflow:visible}
+#listV .sides .modes button{flex:none;min-height:0;background:none;border:0;box-shadow:none;border-radius:0;padding:10px 0;margin:0;font-family:var(--ui);font-weight:400;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#listV .sides .modes button.on{font-weight:700;color:var(--nav-on);background:none}
+#listV .sides .modes #ordEn::before{content:"|";font-weight:400;color:var(--nav);margin:0 6px}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
