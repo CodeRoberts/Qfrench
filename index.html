@@ -413,6 +413,10 @@ h1{text-wrap:balance;margin:2px 0 0}
 .face.en .fmark svg rect{fill:var(--beige)}
 .tipico.arr{width:13px;height:12px;vertical-align:-2px;margin:0}
 .tipico.arr svg{width:13px;height:12px}
+#fcWrap .sides,#fcWrap .sides>span,#fcWrap .sides .modes button{font-size:12px;color:var(--nav);line-height:1.35}
+#fcWrap .sides{gap:5px;margin-top:12px}
+#fcWrap .sides .modes button.on{font-weight:700;color:var(--nav-on)}
+#fcWrap .sides .modes #fcEn::before{margin:0 6px;color:var(--nav)}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -905,7 +909,7 @@ changed();
 var cv=(!!ttsCap&&!ttsBad)||(useVoice()&&dvoices.length>1);["voiceBtn","voiceBtn2","voiceBtn3","voiceBtnTop"].forEach(function(b){$(b).hidden=!cv;$(b).className="vt";$(b).setAttribute("aria-label","Voice: "+((ttsCap&&!ttsBad)?vname():(voice?voice.name:""))+". Tap to switch.");$(b).textContent=vsym()});$("sndBtn").className=sndOn?"on":"";
 $("hintT").textContent=ok?"Tap a paragraph to flip it · hold to hear the French":"Tap a paragraph to flip it to English";
 $("fcTip").textContent=ok?"Tap to flip · hold the verb for its forms, or the card to hear it":"Tap the card to flip · hold a French verb for its forms";
-{var ft=$("fcTip"),sp=document.createElement("span");sp.className="tipico";sp.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg>';var ar=document.createElement("span");ar.className="tipico arr";ar.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg>';ft.appendChild(document.createTextNode(" · "));ft.appendChild(ar);ft.appendChild(document.createTextNode(" adds to "));ft.appendChild(sp);ft.appendChild(document.createTextNode(" review stack"))}
+{var ft=$("fcTip"),sp=document.createElement("span");sp.className="tipico";sp.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg>';var ar=document.createElement("span");ar.className="tipico arr";ar.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg>';var nw=document.createElement("span");nw.style.whiteSpace="nowrap";ft.appendChild(document.createTextNode(" · "));nw.appendChild(ar);nw.appendChild(document.createTextNode(" adds to "));nw.appendChild(sp);nw.appendChild(document.createTextNode(" review stack"));ft.appendChild(nw)}
 }
 var dlog=[];
 function diag(m,fresh){}
