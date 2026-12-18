@@ -1128,7 +1128,13 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #logoFlip .lb .lh2{font-size:13px;line-height:1.35}
 #splashTop{display:flex;flex-direction:column;align-items:center}
 #splashName,#splashTag{margin:0;font-family:var(--study);color:var(--text);animation:spIn .8s ease .25s both}
-#splashName{font-size:27px;line-height:1.1;margin-top:-10px}
+#splashName{font-size:27px;line-height:1.3;margin-top:10px}
+#logoFlip{width:88px;height:88px}
+#logoFlip img{inset:-22px;width:132px;height:132px;max-width:none}
+#logoFlip .lb{inset:0}
+#splashName,#splashTag{position:relative;z-index:2}
+#logoFlip{position:relative;z-index:1}
+#logoFlip img{clip-path:inset(16% round 16px);-webkit-clip-path:inset(16% round 16px)}
 #splashTag{font-size:15px;font-style:italic;color:var(--text2);margin-top:5px;animation-delay:.4s}
 #splash.again #splashName,#splash.again #splashTag{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){#splashName,#splashTag{animation:none;opacity:1}}
