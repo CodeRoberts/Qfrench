@@ -426,6 +426,15 @@ h1{text-wrap:balance;margin:2px 0 0}
 .para{transform:perspective(1100px) rotateY(0deg)}
 #verbsV{padding-top:14px}
 #verbsV.typing{padding-top:10px}
+.btn,.pri,.okb,.badb{border:0;box-shadow:none;transition:filter .1s}
+.btn{background:var(--sand)}
+.btn.pri{background:var(--sand-d)}
+.btn.okb{background:#BDCCA9}
+.btn.badb{background:#EACECE}
+.btn:active,.pri:active{transform:none;box-shadow:none;filter:brightness(.93)}
+#navRow{margin-left:-7px;margin-right:-7px;padding-left:1px;padding-right:1px}
+#sndBtn{border:0;background:none;color:var(--nav)}
+#sndBtn.on{color:var(--nav-on)}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -1220,7 +1229,7 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #splashTag{font-size:15px;font-style:italic;color:var(--text2);margin-top:5px;animation-delay:.4s}
 #splash.again #splashName,#splash.again #splashTag{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){#splashName,#splashTag{animation:none;opacity:1}}
-#homeBtn{flex:0 0 20px;width:20px;height:34px;margin:0 3px 4px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#homeBtn{flex:0 0 20px;width:20px;height:34px;margin:0 -3px 4px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeBtn:active{color:var(--nav-on)}
 #homeBtn svg{width:19px;height:19px;display:block}
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button,#logoFlip{animation:none;opacity:1}}
