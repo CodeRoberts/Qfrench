@@ -1126,12 +1126,18 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #logoFlip img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;animation:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #logoFlip .lb{position:absolute;inset:16.6%;border-radius:15px;background:#fff;border:1px solid var(--hair);color:#2B241A;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--study);font-size:15px;line-height:1.3;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #logoFlip .lb .lh2{font-size:13px;line-height:1.35}
+#splashTop{display:flex;flex-direction:column;align-items:center}
+#splashName,#splashTag{margin:0;font-family:var(--study);color:var(--text);animation:spIn .8s ease .25s both}
+#splashName{font-size:27px;line-height:1.1;margin-top:-10px}
+#splashTag{font-size:15px;font-style:italic;color:var(--text2);margin-top:5px;animation-delay:.4s}
+#splash.again #splashName,#splash.again #splashTag{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){#splashName,#splashTag{animation:none;opacity:1}}
 #homeBtn{flex:0 0 20px;width:20px;height:34px;margin:0 3px 4px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeBtn:active{color:var(--nav-on)}
 #homeBtn svg{width:19px;height:19px;display:block}
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button,#logoFlip{animation:none;opacity:1}}
 </style>
-<div id="splash"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button><button id="aboutBtn">About</button></div></div>
+<div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button><button id="aboutBtn">About</button></div></div>
 <div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><p class="lh">About</p><div id="aboutText"><p>Placeholder text</p></div><p class="x">Tap to close</p></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
 var lf=document.getElementById("logoFlip");lf.onclick=function(){lf.classList.toggle("flip")};
