@@ -147,6 +147,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <button id="fcAgain" class="btn">Again</button>
 <button id="fcGot" class="btn pri">Got it</button>
 </div>
+<button id="fcStack" class="btn" disabled>Review stack · 0</button>
 <p class="fc-tip" id="fcTip">Tap the card to flip · hold a French verb for its forms</p>
 <p class="fc-tip" style="margin:0"><button id="voiceBtn2" class="tiplink" hidden></button></p>
 </div>
@@ -372,6 +373,9 @@ h1{text-wrap:balance;margin:2px 0 0}
 #storiesV.haslib .tpick h1::after{display:none}
 #done .btn{font-weight:400;font-size:16px;min-height:42px;margin:0 0 8px}
 #toQuiz2{display:none!important}
+#fcStack{display:block;width:100%;margin:10px 0 0;min-height:40px;font-size:14.5px;font-weight:400}
+#fcStack:disabled{opacity:.45;box-shadow:none;cursor:default}
+#fcStack.on{border-color:var(--accent)}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -507,12 +511,18 @@ if(tn==="imper"&&IMPSKIP[v])tn="cond";
 return [v,tn==="imper"?[1,3,4][Math.floor(Math.random()*3)]:Math.floor(Math.random()*6),tn,Math.floor(Math.random()*((ALT[v]?ALT[v].length:0)+1))];
 });
 }
-function refill(){if(mode==="flash"&&queue.length<5)queue=queue.concat(deal(12))}
-function start(){again=false;tsel=$("cjTense").value;save();queue=deal(12);total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
+function refill(){if(mode==="flash"&&!inStack&&queue.length<5)queue=queue.concat(deal(12))}
+var stack=[],inStack=false,mainQ=null;
+function skey(c){return c[0]+"|"+c[1]+"|"+c[2]+"|"+(c[3]||0)}
+function saveStack(){try{localStorage.setItem("qf-stack",JSON.stringify(stack))}catch(e){}}
+function loadStack(){try{var a=JSON.parse(localStorage.getItem("qf-stack")||"[]");if(Array.isArray(a))stack=a.filter(function(c){return Array.isArray(c)&&C[c[0]]&&c[1]>=0&&c[1]<6&&ALLT.indexOf(c[2])>=0&&(c[2]!=="imper"||(!IMPSKIP[c[0]]&&[1,3,4].indexOf(c[1])>=0))}).map(function(c){return [c[0],c[1],c[2],(c[3]>0&&ALT[c[0]]&&c[3]<=ALT[c[0]].length)?c[3]:0]})}catch(e){stack=[]}}
+function updStack(){var b=$("fcStack");if(inStack){b.disabled=false;b.textContent="Back to all cards · "+queue.length+" left";b.classList.add("on")}else{b.disabled=!stack.length;b.textContent="Review stack · "+stack.length;b.classList.remove("on")}}
+function exitStack(){inStack=false;queue=(mainQ&&mainQ.length)?mainQ:deal(12);mainQ=null;refill();show(false)}
+function start(){inStack=false;mainQ=null;again=false;tsel=$("cjTense").value;save();queue=deal(12);total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
 function retry(){again=true;queue=wrong.slice();total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
 function show(focus){
 locked=false;answered=false;cardLook();if(window.QF&&window.QF.busy())window.QF.hush();
-$("cjChoose").className=mode==="choose"?"on":"";$("cjType").className=mode==="type"?"on":"";$("cjFlash").className=mode==="flash"?"on":"";
+updStack();$("cjChoose").className=mode==="choose"?"on":"";$("cjType").className=mode==="type"?"on":"";$("cjFlash").className=mode==="flash"?"on":"";
 var fin=queue.length===0,flash=mode==="flash";
 qn=fin?total:Math.min(done+1,total);
 $("verbsV").className=(mode==="type"&&!fin)?"typing":"";$("cjStats").style.display=flash?"none":"";
@@ -601,8 +611,10 @@ $("fcIn").onclick=flip;
 $("fcIn").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
 $("fcFr").onclick=function(){side="fr";save();card()};
 $("fcEn").onclick=function(){side="en";save();card()};
-$("fcGot").onclick=function(){queue.shift();refill();show(false)};
-$("fcAgain").onclick=function(){var c=queue.shift();refill();queue.splice(Math.min(4,queue.length),0,c);show(false)};
+$("fcGot").onclick=function(){var c=queue.shift();if(inStack){var k=skey(c);stack=stack.filter(function(s){return skey(s)!==k});saveStack();if(!queue.length){exitStack();return}}refill();show(false)};
+$("fcAgain").onclick=function(){var c=queue.shift();if(inStack){queue.push(c)}else{var k=skey(c);if(!stack.some(function(s){return skey(s)===k}))stack.push(c);saveStack();refill()}show(false)};
+$("fcStack").onclick=function(){if(inStack){exitStack();return}if(!stack.length)return;mainQ=queue;queue=stack.slice();inStack=true;show(false)};
+loadStack();
 $("cjSet").onchange=start;
 $("cjTense").onchange=start;
 $("cjRestart").onclick=start;
