@@ -1085,7 +1085,10 @@ if(window.claude)return;
 if(!("serviceWorker" in navigator)||!("caches" in window)){say("This browser can't save the app for offline use. Open this page in Safari.");return}
 ready().then(function(ok){
 
-navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(){return ready()}).then(function(ok2){if(!ok2&&!ok)say("Not saved yet. Stay online and reopen the app.")},function(){if(!ok)say("Couldn't save for offline use. Reopen the app while online.")});
+var had=!!navigator.serviceWorker.controller,done=false;
+navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!done){done=true;location.reload()}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})});
+navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}return navigator.serviceWorker.ready}).then(function(){return ready()}).then(function(ok2){if(!ok2&&!ok)say("Not saved yet. Stay online and reopen the app.")},function(){if(!ok)say("Couldn't save for offline use. Reopen the app while online.")});
 });
 })();
 </script>
