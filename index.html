@@ -142,7 +142,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <button id="fcAgain" class="btn" aria-label="Again: add to review stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg></button>
 <button id="fcGot" class="btn pri" aria-label="Got it, next card"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 12h16.5"/><path d="M14.5 5.5 21 12l-6.5 6.5"/></svg></button>
 </div>
-<div class="sides"><span>Start on</span>
+<div class="sides"><span>Open in</span>
 <div class="modes" role="group" aria-label="Starting side">
 <button id="fcFr" class="on">French</button>
 <button id="fcEn">English</button>
@@ -395,12 +395,17 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcAgain:active,#fcGot:active{color:var(--accent);background:none;box-shadow:none;transform:none}
 #fcAgain svg,#fcGot svg{width:42px;height:39px;display:block}
 #fcAgain,#fcGot{flex:0 0 76px;width:76px;height:76px;min-height:76px;border-radius:50%}
-#fcAgain{background:var(--beige)}
-#fcGot{background:var(--sand)}
-#fcAgain svg rect{fill:var(--beige)}
+#fcAgain,#fcGot{background:var(--sand)}
+#fcAgain svg rect{fill:var(--sand)}
 #fcAgain:active,#fcGot:active{background:var(--sand-d);color:var(--text)}
 #fcAgain:active svg rect{fill:var(--sand-d)}
-#fcWrap .pair{gap:40px;margin-top:10px}
+#fcWrap .pair{gap:84px;margin-top:10px}
+#fcWrap .sides{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:14px 0 0;font-family:var(--ui);font-size:14px;color:var(--nav-on)}
+#fcWrap .sides>span{font-size:14px;color:var(--nav-on)}
+#fcWrap .sides .modes{display:inline-flex;align-items:baseline;gap:0;flex:none;background:none;border:0;box-shadow:none;border-radius:0;padding:0;overflow:visible}
+#fcWrap .sides .modes button{flex:none;min-height:0;background:none;border:0;box-shadow:none;border-radius:0;padding:10px 0;margin:0;font-family:var(--ui);font-size:14px;font-weight:400;color:var(--nav-on);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fcWrap .sides .modes button.on{font-weight:700;color:var(--text);background:none}
+#fcWrap .sides .modes #fcEn::before{content:"|";font-weight:400;color:var(--nav);margin:0 8px}
 #fcWrap .sides{margin-top:8px}
 #fcAgain svg rect{fill:var(--page)}
 .stackrow{margin-top:4px}
