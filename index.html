@@ -887,12 +887,16 @@ else note("The sound didn't play. Try once more.");
 }
 var dvoices=[],dname=null;
 try{dname=localStorage.getItem("qf-dvoice")}catch(e){}
+function vq(v){var u=String(v.voiceURI||"")+" "+v.name;return /premium/i.test(u)?2:/enhanced|am[eé]lior/i.test(u)?1:0}
+function vbase(v){return String(v.name).replace(/\s*\(.*\)\s*$/,"")}
 function pickVoice(){
 if(!synth)return;
 try{var vs=synth.getVoices()||[],ca=[],fr=[],seen={};
-vs.forEach(function(v){if(!/^fr/i.test(v.lang)||seen[v.name+v.lang])return;seen[v.name+v.lang]=1;if(/^fr[-_]CA/i.test(v.lang))ca.push(v);else fr.push(v)});
+var best={},order=[];
+vs.forEach(function(v){if(!/^fr/i.test(v.lang))return;var k=v.lang+"|"+vbase(v);if(!(k in best)){best[k]=v;order.push(k)}else if(vq(v)>vq(best[k]))best[k]=v});
+order.forEach(function(k){var v=best[k];if(/^fr[-_]CA/i.test(v.lang))ca.push(v);else fr.push(v)});
 dvoices=ca.length>1?ca:ca.concat(fr);
-voice=null;dvoices.forEach(function(v){if(!voice&&v.name===dname)voice=v});
+voice=null;dvoices.forEach(function(v){if(!voice&&dname&&vbase(v)===dname.replace(/\s*\(.*\)\s*$/,""))voice=v});
 if(!voice)voice=dvoices[0]||null}catch(e){voice=null;dvoices=[]}
 hint();
 }
@@ -928,7 +932,7 @@ if(ttsCap&&!ttsBad)ttsSay(text,el);else{hint();nudge();note("No sound played. Ta
 },2500);
 }
 }
-window.QF={speak:speakText,hush:hush,busy:function(){return !!speaking},place:place,on:function(){return !!sndOn}};
+window.QF={voices:function(){if(!voice)pickVoice();return dvoices.map(function(v){return vbase(v)+" · "+["standard","enhanced","premium"][vq(v)]+(v===voice?" (in use)":"")})},speak:speakText,hush:hush,busy:function(){return !!speaking},place:place,on:function(){return !!sndOn}};
 function renderStory(){
 hush();
 var s=stories[cur];$("title").textContent=s.title;
@@ -1153,10 +1157,10 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button,#logoFlip{animation:none;opacity:1}}
 </style>
 <div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button><button id="aboutBtn">About</button></div></div>
-<div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><div id="aboutText"><p>The 100 most common French verbs, unleashed on a playground for practicing the six most common verb forms. The stories are set in Montreal, and the language is modern Québécois.</p><p>Tap to flip. Hold to hear things spoken. Toggle <span class="sy">&#9794;&#xFE0E;</span> and <span class="sy">&#9792;&#xFE0E;</span> to switch between male and female voices.</p><p>There are no graded tests, only quizzes you can take and retake as many times as you’d like. Experiment, and enjoy.</p></div><p class="x">Tap to close</p></div></div>
+<div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><div id="aboutText"><p>The 100 most common French verbs, unleashed on a playground for practicing the six most common verb forms. The stories are set in Montreal, and the language is modern Québécois.</p><p>Tap to flip. Hold to hear things spoken. Toggle <span class="sy">&#9794;&#xFE0E;</span> and <span class="sy">&#9792;&#xFE0E;</span> to switch between male and female voices.</p><p>There are no graded tests, only quizzes you can take and retake as many times as you’d like. Experiment, and enjoy.</p></div><p class="x" id="aboutVoices"></p><p class="x">Tap to close</p></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
 var lf=document.getElementById("logoFlip");lf.onclick=function(){lf.classList.toggle("flip")};
-var ab=document.getElementById("aboutSheet"),abAt=0;document.getElementById("aboutBtn").onclick=function(){document.getElementById("aboutCard").scrollTop=0;abAt=Date.now();ab.hidden=false;void ab.offsetWidth;ab.classList.add("show")};ab.onclick=function(){if(Date.now()-abAt<600)return;ab.classList.remove("show");setTimeout(function(){if(!ab.classList.contains("show"))ab.hidden=true},600)};
+var ab=document.getElementById("aboutSheet"),abAt=0;document.getElementById("aboutBtn").onclick=function(){document.getElementById("aboutCard").scrollTop=0;try{var vl=window.QF.voices();document.getElementById("aboutVoices").textContent=vl.length?"Voices on this phone: "+vl.join(", "):""}catch(e){}abAt=Date.now();ab.hidden=false;void ab.offsetWidth;ab.classList.add("show")};ab.onclick=function(){if(Date.now()-abAt<600)return;ab.classList.remove("show");setTimeout(function(){if(!ab.classList.contains("show"))ab.hidden=true},600)};
 Array.prototype.forEach.call(s.querySelectorAll("button[data-go]"),function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-go"));if(t)t.click();window.scrollTo(0,0);s.classList.add("out");setTimeout(function(){if(s.classList.contains("out"))s.hidden=true},400)}});
 var box=document.getElementById("navRow");if(box){var h=document.createElement("button");h.id="homeBtn";h.type="button";h.setAttribute("aria-label","Home");
 h.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
