@@ -1078,7 +1078,9 @@ else if(dvoices.length>1){voice=dvoices[(dvoices.indexOf(voice)+1)%dvoices.lengt
 hush();hint();
 }
 $("voiceBtn").onclick=nextVoice;$("voiceBtn2").onclick=nextVoice;$("voiceBtn3").onclick=nextVoice;
-$("sndBtn").onclick=function(){voiceBad=false;ttsBad=false;speakText("Bonjour ! Le son fonctionne.",null)};
+$("sndBtn").onclick=function(){voiceBad=false;ttsBad=false;
+if(!ttsCap){if(!voice)pickVoice();if(voice){hush();sndOn=true;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;u.voice=voice;u.lang=voice.lang;synth.speak(u)}catch(e){}hint();return}}
+speakText("Bonjour ! Le son fonctionne.",null)};
 loadSaved();fillPick();renderStory();cloud();
 if(synth){pickVoice();try{synth.addEventListener("voiceschanged",pickVoice)}catch(e){}
 var unlock=function(){document.removeEventListener("pointerup",unlock);try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u)}catch(e){}};
