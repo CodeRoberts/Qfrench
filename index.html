@@ -411,6 +411,8 @@ h1{text-wrap:balance;margin:2px 0 0}
 .fmark svg{width:24px;height:22px;display:block}
 .fmark svg rect{fill:var(--card)}
 .face.en .fmark svg rect{fill:var(--beige)}
+.tipico.arr{width:13px;height:12px;vertical-align:-2px;margin:0}
+.tipico.arr svg{width:13px;height:12px}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -903,7 +905,7 @@ changed();
 var cv=(!!ttsCap&&!ttsBad)||(useVoice()&&dvoices.length>1);["voiceBtn","voiceBtn2","voiceBtn3","voiceBtnTop"].forEach(function(b){$(b).hidden=!cv;$(b).className="vt";$(b).setAttribute("aria-label","Voice: "+((ttsCap&&!ttsBad)?vname():(voice?voice.name:""))+". Tap to switch.");$(b).textContent=vsym()});$("sndBtn").className=sndOn?"on":"";
 $("hintT").textContent=ok?"Tap a paragraph to flip it · hold to hear the French":"Tap a paragraph to flip it to English";
 $("fcTip").textContent=ok?"Tap to flip · hold the verb for its forms, or the card to hear it":"Tap the card to flip · hold a French verb for its forms";
-{var ft=$("fcTip"),sp=document.createElement("span");sp.className="tipico";sp.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg>';ft.appendChild(document.createTextNode(" · Again adds to "));ft.appendChild(sp);ft.appendChild(document.createTextNode(" review stack"))}
+{var ft=$("fcTip"),sp=document.createElement("span");sp.className="tipico";sp.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg>';var ar=document.createElement("span");ar.className="tipico arr";ar.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg>';ft.appendChild(document.createTextNode(" · "));ft.appendChild(ar);ft.appendChild(document.createTextNode(" adds to "));ft.appendChild(sp);ft.appendChild(document.createTextNode(" review stack"))}
 }
 var dlog=[];
 function diag(m,fresh){}
