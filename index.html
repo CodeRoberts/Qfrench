@@ -1115,7 +1115,8 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #aboutSheet{position:fixed;inset:0;z-index:60;background:rgba(30,24,16,.42);display:flex;align-items:center;justify-content:center;padding:28px 14px}
 #aboutCard{width:100%;max-width:440px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);color:var(--text);border-radius:16px;border:1px solid var(--hair);box-shadow:var(--lift);padding:14px 18px 12px;font-family:var(--ui);font-size:15px;line-height:1.5}
 #aboutCard .lh{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--nav);margin:0 0 8px}
-#aboutCard p{margin:0 0 10px}
+#aboutCard p{margin:0 0 12px}
+#aboutCard .sy{color:var(--nav-on);font-size:16px}
 #aboutCard .x{font-size:12px;color:var(--nav);text-align:center;margin:14px 0 0}
 #splashNav button:active{color:var(--text)}
 @keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -1144,7 +1145,7 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button,#logoFlip{animation:none;opacity:1}}
 </style>
 <div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button><button id="aboutBtn">About</button></div></div>
-<div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><p class="lh">About</p><div id="aboutText"><p>Placeholder text</p></div><p class="x">Tap to close</p></div></div>
+<div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><p class="lh">About</p><div id="aboutText"><p>The 100 most common French verbs, unleashed on a playground for practicing the six most common verb forms. The stories are set in Montreal, and the language is modern Québécois.</p><p>Tap to flip. Hold to hear things spoken. Toggle <span class="sy">&#9794;&#xFE0E;</span> and <span class="sy">&#9792;&#xFE0E;</span> to switch between male and female voices.</p><p>There are no graded tests, only quizzes you can take and retake as many times as you’d like. Experiment, and enjoy.</p></div><p class="x">Tap to close</p></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
 var lf=document.getElementById("logoFlip");lf.onclick=function(){lf.classList.toggle("flip")};
 var ab=document.getElementById("aboutSheet"),abAt=0;document.getElementById("aboutBtn").onclick=function(){document.getElementById("aboutCard").scrollTop=0;abAt=Date.now();ab.hidden=false};ab.onclick=function(){if(Date.now()-abAt<400)return;ab.hidden=true};
