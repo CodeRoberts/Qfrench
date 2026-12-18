@@ -139,7 +139,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <div id="fcChart" role="dialog" aria-label="Conjugation chart"><h3 id="fcChartT"></h3><div class="g" id="fcChartG" lang="fr"></div><div class="x" id="fcChartX"></div></div>
 </div>
 <div class="pair">
-<button id="fcAgain" class="btn" aria-label="Again: add to review stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg></button>
+<button id="fcAgain" class="btn" aria-label="Add to review stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg></button>
 <button id="fcGot" class="btn pri" aria-label="Got it, next card"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 12h16.5"/><path d="M14.5 5.5 21 12l-6.5 6.5"/></svg></button>
 </div>
 <div class="sides"><span>Open in</span>
@@ -395,10 +395,8 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcAgain:active,#fcGot:active{color:var(--accent);background:none;box-shadow:none;transform:none}
 #fcAgain svg,#fcGot svg{width:42px;height:39px;display:block}
 #fcAgain,#fcGot{flex:0 0 76px;width:76px;height:76px;min-height:76px;border-radius:50%}
-#fcAgain,#fcGot{background:var(--sand)}
-#fcAgain svg rect{fill:var(--sand)}
-#fcAgain:active,#fcGot:active{background:var(--sand-d);color:var(--text)}
-#fcAgain:active svg rect{fill:var(--sand-d)}
+#fcAgain,#fcGot{background:var(--sand-d)}
+#fcAgain:active,#fcGot:active{background:var(--sand-d);color:var(--text);filter:brightness(.92)}
 #fcWrap .pair{gap:84px;margin-top:10px}
 #fcWrap .sides{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:14px 0 0;font-family:var(--ui);font-size:14px;color:var(--nav-on)}
 #fcWrap .sides>span{font-size:14px;color:var(--nav-on)}
@@ -409,6 +407,10 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcWrap .sides{margin-top:8px}
 #fcAgain svg rect{fill:var(--page)}
 .stackrow{margin-top:4px}
+.fmark{position:absolute;top:11px;right:13px;width:24px;height:22px;color:var(--sand-d);pointer-events:none}
+.fmark svg{width:24px;height:22px;display:block}
+.fmark svg rect{fill:var(--card)}
+.face.en .fmark svg rect{fill:var(--beige)}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -494,6 +496,7 @@ function example(v,p){var s=parts(v,p);putFr($("cjExFr"),s);$("cjExEn").textCont
 function face(el,lang,s,ab){
 el.className="face "+ab+" "+lang;el.textContent="";
 var d=document.createElement("div");d.className="sen";d.lang=lang;if(lang==="fr"){putFr(d,s);bindHold(d.querySelector("em"))}else d.textContent=s.en;el.appendChild(d);
+if(inStack){var mk=document.createElement("span");mk.className="fmark";mk.setAttribute("aria-hidden","true");mk.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg>';el.appendChild(mk)}
 }
 var holdT=null,held=false,CP=["je","tu","il","nous","vous","ils"];
 function tchart(v,p){
