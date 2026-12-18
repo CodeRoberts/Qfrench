@@ -250,6 +250,7 @@ h1{font-size:21px;font-weight:500;margin:6px 0 0}
 <div id="opts"></div>
 <button id="next" class="btn pri wide">Next</button>
 <div id="done" hidden>
+<button id="requiz" class="btn wide">Take the quiz again</button>
 <button id="again" class="btn wide">Read the story again</button>
 <button id="other" class="btn pri wide">Next story</button>
 </div>
@@ -988,6 +989,7 @@ box.appendChild(b)});
 }
 $("next").onclick=function(){qi++;showQ()};
 $("again").onclick=function(){view("story")};
+$("requiz").onclick=function(){startQuiz()};
 $("other").onclick=function(){choose(cur+1<stories.length?cur+1:0)};
 $("backStory").onclick=function(){view("story")};
 $("toQuiz2").onclick=function(){view("quiz")};
