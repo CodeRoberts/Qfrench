@@ -1105,6 +1105,20 @@ var s0="verbs";try{var q=localStorage.getItem("qf-section");if(q==="stories"||q=
 if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 })();
 </script>
+<style>
+#splash{position:fixed;inset:0;z-index:50;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 0 6vh;transition:opacity .35s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash img{width:132px;height:132px;border-radius:28px;animation:spIn .8s ease both}
+#splashNav{display:flex;flex-direction:column;align-items:center;gap:2px}
+#splashNav button{background:none;border:0;box-shadow:none;border-radius:10px;min-height:44px;padding:10px 28px;font-family:var(--ui);font-size:14px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--nav-on);cursor:pointer;opacity:0;animation:spIn .6s ease forwards;-webkit-tap-highlight-color:transparent}
+#splashNav button:nth-child(1){animation-delay:.9s}#splashNav button:nth-child(2){animation-delay:1.05s}#splashNav button:nth-child(3){animation-delay:1.2s}#splashNav button:nth-child(4){animation-delay:1.35s}#splashNav button:nth-child(5){animation-delay:1.5s}
+#splashNav button:active{color:var(--text)}
+@keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash img,#splashNav button{animation:none;opacity:1}}
+</style>
+<div id="splash"><img src="icon-512.png" alt="Qfrench"><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button></div></div>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;
+Array.prototype.forEach.call(s.querySelectorAll("button"),function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-go"));if(t)t.click();window.scrollTo(0,0);s.classList.add("out");setTimeout(function(){s.hidden=true},400)}})})();</script>
 <script>
 (function(){
 var el=document.getElementById("offl");function say(m){if(el)el.textContent=m}
