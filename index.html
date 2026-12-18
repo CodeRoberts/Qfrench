@@ -139,7 +139,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <div id="fcChart" role="dialog" aria-label="Conjugation chart"><h3 id="fcChartT"></h3><div class="g" id="fcChartG" lang="fr"></div><div class="x" id="fcChartX"></div></div>
 </div>
 <div class="pair">
-<button id="fcAgain" class="btn" aria-label="Add to review stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg></button>
+<button id="fcAgain" class="btn" aria-label="Add to repeat stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg></button>
 <button id="fcGot" class="btn pri" aria-label="Got it, next card"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 12h16.5"/><path d="M14.5 5.5 21 12l-6.5 6.5"/></svg></button>
 </div>
 <div class="sides"><span>Open in</span>
@@ -147,7 +147,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <button id="fcFr" class="on">French</button>
 <button id="fcEn">English</button>
 </div></div>
-<p class="fc-tip stackrow"><button id="fcStack" type="button" disabled aria-label="Review stack, 0 cards"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect class="c3" x="8.5" y="2.5" width="14" height="10" rx="2"/><rect class="c2" x="6" y="6.5" width="14" height="10" rx="2"/><rect class="c1" x="3.5" y="10.5" width="14" height="10" rx="2"/></svg><span id="fcStackN">0</span></button></p>
+<p class="fc-tip stackrow"><button id="fcStack" type="button" disabled aria-label="Repeat stack, 0 cards"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect class="c3" x="8.5" y="2.5" width="14" height="10" rx="2"/><rect class="c2" x="6" y="6.5" width="14" height="10" rx="2"/><rect class="c1" x="3.5" y="10.5" width="14" height="10" rx="2"/></svg><span id="fcStackN">0</span></button></p>
 <p class="fc-tip" id="fcTip">Tap the card to flip · hold a French verb for its forms</p>
 <p class="fc-tip" style="margin:0"><button id="voiceBtn2" class="tiplink" hidden></button></p>
 </div>
@@ -558,7 +558,7 @@ var stack=[],inStack=false,mainQ=null;
 function skey(c){return c[0]+"|"+c[1]+"|"+c[2]+"|"+(c[3]||0)}
 function saveStack(){try{localStorage.setItem("qf-stack",JSON.stringify(stack))}catch(e){}}
 function loadStack(){try{var a=JSON.parse(localStorage.getItem("qf-stack")||"[]");if(Array.isArray(a))stack=a.filter(function(c){return Array.isArray(c)&&C[c[0]]&&c[1]>=0&&c[1]<6&&ALLT.indexOf(c[2])>=0&&(c[2]!=="imper"||(!IMPSKIP[c[0]]&&[1,3,4].indexOf(c[1])>=0))}).map(function(c){return [c[0],c[1],c[2],(c[3]>0&&ALT[c[0]]&&c[3]<=ALT[c[0]].length)?c[3]:0]})}catch(e){stack=[]}}
-function updStack(){var b=$("fcStack"),n=inStack?queue.length:stack.length;$("fcStackN").textContent=n;b.classList.toggle("has",n>0);if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Reviewing the stack, "+n+" left. Tap to return to all cards")}else{b.disabled=!n;b.classList.remove("on");b.setAttribute("aria-label","Review stack, "+n+(n===1?" card":" cards"))}}
+function updStack(){var b=$("fcStack"),n=inStack?queue.length:stack.length;$("fcStackN").textContent=n;b.classList.toggle("has",n>0);if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Going through the repeat stack, "+n+" left. Tap to return to all cards")}else{b.disabled=!n;b.classList.remove("on");b.setAttribute("aria-label","Repeat stack, "+n+(n===1?" card":" cards"))}}
 function exitStack(){inStack=false;queue=(mainQ&&mainQ.length)?mainQ:deal(12);mainQ=null;refill();show(false)}
 function start(){inStack=false;mainQ=null;again=false;tsel=$("cjTense").value;save();queue=deal(12);total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
 function retry(){again=true;queue=wrong.slice();total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
@@ -909,7 +909,7 @@ changed();
 var cv=(!!ttsCap&&!ttsBad)||(useVoice()&&dvoices.length>1);["voiceBtn","voiceBtn2","voiceBtn3","voiceBtnTop"].forEach(function(b){$(b).hidden=!cv;$(b).className="vt";$(b).setAttribute("aria-label","Voice: "+((ttsCap&&!ttsBad)?vname():(voice?voice.name:""))+". Tap to switch.");$(b).textContent=vsym()});$("sndBtn").className=sndOn?"on":"";
 $("hintT").textContent=ok?"Tap a paragraph to flip it · hold to hear the French":"Tap a paragraph to flip it to English";
 $("fcTip").textContent=ok?"Tap to flip · hold the verb for its forms, or the card to hear it":"Tap the card to flip · hold a French verb for its forms";
-{var ft=$("fcTip"),sp=document.createElement("span");sp.className="tipico";sp.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg>';var ar=document.createElement("span");ar.className="tipico arr";ar.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg>';var nw=document.createElement("span");nw.style.whiteSpace="nowrap";ft.appendChild(document.createTextNode(" · "));nw.appendChild(ar);nw.appendChild(document.createTextNode(" adds to "));nw.appendChild(sp);nw.appendChild(document.createTextNode(" review stack"));ft.appendChild(nw)}
+{var ft=$("fcTip"),sp=document.createElement("span");sp.className="tipico";sp.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg>';var ar=document.createElement("span");ar.className="tipico arr";ar.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg>';var nw=document.createElement("span");nw.style.whiteSpace="nowrap";ft.appendChild(document.createTextNode(" · "));nw.appendChild(ar);nw.appendChild(document.createTextNode(" adds to "));nw.appendChild(sp);nw.appendChild(document.createTextNode(" repeat stack"));ft.appendChild(nw)}
 }
 var dlog=[];
 function diag(m,fresh){}
