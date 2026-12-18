@@ -33,9 +33,9 @@ main{max-width:480px;margin:0 auto;padding:10px 14px 14px}
 <div id="navRow"><div class="modes" id="nav" role="group" aria-label="Mode">
 <button id="navList">List</button>
 <button id="cjChoose" class="on">Choose</button>
-<button id="cjType">Type</button>
-<button id="cjFlash">Cards</button>
-<button id="navStories">Stories</button>
+<button id="cjType">Write</button>
+<button id="cjFlash">Review</button>
+<button id="navStories">Read</button>
 </div><div id="sndBox"><button id="sndBtn" hidden aria-label="Turn on sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><div id="sndSlot" hidden></div></div></div>
 <div id="diag" hidden></div>
 <div id="verbsV">
@@ -1160,7 +1160,7 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #homeBtn svg{width:19px;height:19px;display:block}
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button,#logoFlip{animation:none;opacity:1}}
 </style>
-<div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button><button id="aboutBtn">About</button></div></div>
+<div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Write</button><button data-go="cjFlash">Review</button><button data-go="navStories">Read</button><button id="aboutBtn">About</button></div></div>
 <div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><div id="aboutText"><p>The 100 most common French verbs, unleashed on a playground for practicing the six most common verb forms. The stories are set in Montreal, and the language is modern Québécois.</p><p>Tap to flip. Hold to hear things spoken. Toggle <span class="sy">&#9794;&#xFE0E;</span> and <span class="sy">&#9792;&#xFE0E;</span> to switch between male and female voices.</p><p>There are no graded tests, only quizzes you can take and retake as many times as you’d like. Experiment, and enjoy.</p></div><p class="x">Tap to close</p></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
 var lf=document.getElementById("logoFlip");lf.onclick=function(){lf.classList.toggle("flip")};
