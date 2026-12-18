@@ -381,6 +381,7 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcStack.on{color:var(--accent)}
 #fcStack.on svg rect{fill:var(--sand)}
 #fcStack.on #fcStackN{font-weight:600}
+#fcStack.has #fcStackN{color:var(--accent)}
 #voiceBtn,#voiceBtn2,#voiceBtn3{display:none!important}
 #voiceBtnTop{flex:0 0 18px;width:18px;min-width:0;height:34px;padding:0;margin:0 -6px 4px -2px;display:flex;align-items:center;justify-content:center;font-size:20px}
 #sndBox{width:34px;flex-basis:34px}
@@ -529,7 +530,7 @@ var stack=[],inStack=false,mainQ=null;
 function skey(c){return c[0]+"|"+c[1]+"|"+c[2]+"|"+(c[3]||0)}
 function saveStack(){try{localStorage.setItem("qf-stack",JSON.stringify(stack))}catch(e){}}
 function loadStack(){try{var a=JSON.parse(localStorage.getItem("qf-stack")||"[]");if(Array.isArray(a))stack=a.filter(function(c){return Array.isArray(c)&&C[c[0]]&&c[1]>=0&&c[1]<6&&ALLT.indexOf(c[2])>=0&&(c[2]!=="imper"||(!IMPSKIP[c[0]]&&[1,3,4].indexOf(c[1])>=0))}).map(function(c){return [c[0],c[1],c[2],(c[3]>0&&ALT[c[0]]&&c[3]<=ALT[c[0]].length)?c[3]:0]})}catch(e){stack=[]}}
-function updStack(){var b=$("fcStack"),n=inStack?queue.length:stack.length;$("fcStackN").textContent=n;if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Reviewing the stack, "+n+" left. Tap to return to all cards")}else{b.disabled=!n;b.classList.remove("on");b.setAttribute("aria-label","Review stack, "+n+(n===1?" card":" cards"))}}
+function updStack(){var b=$("fcStack"),n=inStack?queue.length:stack.length;$("fcStackN").textContent=n;b.classList.toggle("has",n>0);if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Reviewing the stack, "+n+" left. Tap to return to all cards")}else{b.disabled=!n;b.classList.remove("on");b.setAttribute("aria-label","Review stack, "+n+(n===1?" card":" cards"))}}
 function exitStack(){inStack=false;queue=(mainQ&&mainQ.length)?mainQ:deal(12);mainQ=null;refill();show(false)}
 function start(){inStack=false;mainQ=null;again=false;tsel=$("cjTense").value;save();queue=deal(12);total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
 function retry(){again=true;queue=wrong.slice();total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
