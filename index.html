@@ -138,15 +138,15 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </div>
 <div id="fcChart" role="dialog" aria-label="Conjugation chart"><h3 id="fcChartT"></h3><div class="g" id="fcChartG" lang="fr"></div><div class="x" id="fcChartX"></div></div>
 </div>
+<div class="pair">
+<button id="fcAgain" class="btn" aria-label="Again: add to review stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg></button>
+<button id="fcGot" class="btn pri" aria-label="Got it">OK</button>
+</div>
 <div class="sides"><span>Start on</span>
 <div class="modes" role="group" aria-label="Starting side">
 <button id="fcFr" class="on">French</button>
 <button id="fcEn">English</button>
 </div></div>
-<div class="pair">
-<button id="fcAgain" class="btn" aria-label="Again: add to review stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg></button>
-<button id="fcGot" class="btn pri" aria-label="Got it"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12.8l5.4 5.4L21 6.6"/></svg></button>
-</div>
 <p class="fc-tip stackrow"><button id="fcStack" type="button" disabled aria-label="Review stack, 0 cards"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect class="c3" x="8.5" y="2.5" width="14" height="10" rx="2"/><rect class="c2" x="6" y="6.5" width="14" height="10" rx="2"/><rect class="c1" x="3.5" y="10.5" width="14" height="10" rx="2"/></svg><span id="fcStackN">0</span></button></p>
 <p class="fc-tip" id="fcTip">Tap the card to flip · hold a French verb for its forms</p>
 <p class="fc-tip" style="margin:0"><button id="voiceBtn2" class="tiplink" hidden></button></p>
@@ -393,7 +393,10 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcWrap .pair{display:flex;justify-content:center;gap:44px;margin-top:6px}
 #fcAgain,#fcGot{display:flex;align-items:center;justify-content:center;flex:0 0 72px;width:72px;min-height:52px;padding:0;margin:0;background:none;border:0;box-shadow:none;border-radius:12px;color:var(--text);-webkit-tap-highlight-color:transparent;transform:none}
 #fcAgain:active,#fcGot:active{color:var(--accent);background:none;box-shadow:none;transform:none}
-#fcAgain svg,#fcGot svg{width:38px;height:35px;display:block}
+#fcAgain svg{width:52px;height:48px;display:block}
+#fcGot{font-family:var(--ui);font-size:34px;font-weight:500;letter-spacing:.02em;line-height:1}
+#fcAgain,#fcGot{flex-basis:88px;width:88px;min-height:60px}
+#fcWrap .sides{margin-top:8px}
 #fcAgain svg rect{fill:var(--page)}
 .stackrow{margin-top:4px}
 </style>
