@@ -832,7 +832,7 @@ function hint(){
 var ok=!!(useVoice()||ttsCap),off=needTap();$("hintT").classList.remove("warn");$("fcTip").classList.remove("warn");
 $("sndBtn").hidden=!ok||platDrawn||!sndWanted;
 changed();
-var cv=!!ttsCap&&!ttsBad;["voiceBtn","voiceBtn2","voiceBtn3"].forEach(function(b){$(b).hidden=!cv;$(b).className="vt";$(b).setAttribute("aria-label","Voice: "+vname()+". Tap to switch.");$(b).textContent=vsel==="rounded"?"\u2640\uFE0E":"\u2642\uFE0E"});$("sndBtn").className=sndOn?"on":"";
+var cv=(!!ttsCap&&!ttsBad)||(useVoice()&&dvoices.length>1);["voiceBtn","voiceBtn2","voiceBtn3"].forEach(function(b){$(b).hidden=!cv;$(b).className="vt";$(b).setAttribute("aria-label","Voice: "+((ttsCap&&!ttsBad)?vname():(voice?voice.name:""))+". Tap to switch.");$(b).textContent=vsym()});$("sndBtn").className=sndOn?"on":"";
 $("hintT").textContent=off?"Tap speaker icon for sound":ok?"Tap a paragraph to flip it · hold to hear the French":"Tap a paragraph to flip it to English";
 $("fcTip").textContent=off?"Tap speaker icon for sound":ok?"Tap to flip · hold the verb for its forms, or the card to hear it":"Tap the card to flip · hold a French verb for its forms";
 }
@@ -869,12 +869,23 @@ if(upErr>1||c==="rate_limited"){var w=(e&&e.retryAfterMs>0)?Math.min(e.retryAfte
 else note("The sound didn't play. Try once more.");
 })}catch(e){end();note("The sound didn't play (error).")}
 }
+var dvoices=[],dname=null;
+try{dname=localStorage.getItem("qf-dvoice")}catch(e){}
 function pickVoice(){
 if(!synth)return;
-try{var vs=synth.getVoices()||[],ca=[],fr=[];
-vs.forEach(function(v){if(/^fr[-_]CA/i.test(v.lang))ca.push(v);else if(/^fr/i.test(v.lang))fr.push(v)});
-voice=ca[0]||fr[0]||null}catch(e){voice=null}
+try{var vs=synth.getVoices()||[],ca=[],fr=[],seen={};
+vs.forEach(function(v){if(!/^fr/i.test(v.lang)||seen[v.name+v.lang])return;seen[v.name+v.lang]=1;if(/^fr[-_]CA/i.test(v.lang))ca.push(v);else fr.push(v)});
+dvoices=ca.length>1?ca:ca.concat(fr);
+voice=null;dvoices.forEach(function(v){if(!voice&&v.name===dname)voice=v});
+if(!voice)voice=dvoices[0]||null}catch(e){voice=null;dvoices=[]}
 hint();
+}
+function vsym(){
+if(ttsCap&&!ttsBad)return vsel==="rounded"?"\u2640\uFE0E":"\u2642\uFE0E";
+var n=voice?voice.name:"";
+if(/nicolas|thomas|jacques|daniel|eddy|grandpa|reed|rocko/i.test(n))return "\u2642\uFE0E";
+if(/am[eé]lie|chantal|audrey|aur[eé]lie|marie|flo|grandma|sandy|shelley/i.test(n))return "\u2640\uFE0E";
+return "\u266A\uFE0E";
 }
 function mark(el){if(speaking)speaking.classList.remove("say");speaking=el;if(el)el.classList.add("say")}
 function hush(){
@@ -1033,8 +1044,9 @@ status(COPY[c]||COPY.upstream_error,false);
 };
 
 function nextVoice(e){
-vsel=vsel==="rounded"?null:"rounded";
-try{if(vsel)localStorage.setItem("qf-voice",vsel);else localStorage.removeItem("qf-voice")}catch(e){}
+if(ttsCap&&!ttsBad){vsel=vsel==="rounded"?null:"rounded";
+try{if(vsel)localStorage.setItem("qf-voice",vsel);else localStorage.removeItem("qf-voice")}catch(e){}}
+else if(dvoices.length>1){voice=dvoices[(dvoices.indexOf(voice)+1)%dvoices.length];dname=voice.name;try{localStorage.setItem("qf-dvoice",dname)}catch(e){}}
 hush();hint();
 }
 $("voiceBtn").onclick=nextVoice;$("voiceBtn2").onclick=nextVoice;$("voiceBtn3").onclick=nextVoice;
