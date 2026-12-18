@@ -211,7 +211,7 @@ h1{font-size:21px;font-weight:500;margin:6px 0 0}
 .para{display:block;width:100%;text-align:left;font-size:17px;line-height:1.45;padding:10px 13px;margin:0 0 8px;border-radius:12px;border:1px solid var(--sand);cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .para.fr{background:var(--beige);color:var(--ink)}
 .para.en{background:var(--card);color:var(--text)}
-.para.turn{transform:rotateX(90deg)}
+.para.turn{transform:perspective(1100px) rotateY(90deg)}
 .para{-webkit-touch-callout:none}
 .para.say{outline:2px solid var(--sand-d);outline-offset:1px}
 #toQuiz{margin-top:6px}
@@ -423,6 +423,9 @@ h1{text-wrap:balance;margin:2px 0 0}
 #listV .sides .modes button{flex:none;min-height:0;background:none;border:0;box-shadow:none;border-radius:0;padding:10px 0;margin:0;font-family:var(--ui);font-weight:400;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #listV .sides .modes button.on{font-weight:700;color:var(--nav-on);background:none}
 #listV .sides .modes #ordEn::before{content:"|";font-weight:400;color:var(--nav);margin:0 6px}
+.para{transform:perspective(1100px) rotateY(0deg)}
+#verbsV{padding-top:14px}
+#verbsV.typing{padding-top:10px}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
