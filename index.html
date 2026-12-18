@@ -358,7 +358,7 @@ h1{text-wrap:balance;margin:2px 0 0}
 #cjCard.live{border-radius:16px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .card.say{outline:2px solid var(--sand-d);outline-offset:2px}
 </style>
-<p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:22px 0 0;min-height:16px"></p>
+<p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
 <script>
 (function(){
@@ -1068,11 +1068,11 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 <script>
 (function(){
 var el=document.getElementById("offl");function say(m){if(el)el.textContent=m}
-function ready(){try{return caches.match("index.html",{ignoreSearch:true}).then(function(r){if(r){say("Saved on this device. Works offline.");return true}return false})}catch(e){return Promise.resolve(false)}}
+function ready(){try{return caches.match("index.html",{ignoreSearch:true}).then(function(r){if(r){say("");return true}return false})}catch(e){return Promise.resolve(false)}}
 if(window.claude)return;
 if(!("serviceWorker" in navigator)||!("caches" in window)){say("This browser can't save the app for offline use. Open this page in Safari.");return}
 ready().then(function(ok){
-if(!ok)say("Saving for offline use…");
+
 navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(){return ready()}).then(function(ok2){if(!ok2&&!ok)say("Not saved yet. Stay online and reopen the app.")},function(){if(!ok)say("Couldn't save for offline use. Reopen the app while online.")});
 });
 })();

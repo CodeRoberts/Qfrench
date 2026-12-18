@@ -1,5 +1,5 @@
 // Qfrench offline support. The version changes with every build so phones pick up updates.
-const CACHE = "qfrench-20261217213217";
+const CACHE = "qfrench-20261217214004";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE)
