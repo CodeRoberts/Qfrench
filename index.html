@@ -144,8 +144,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <button id="fcEn">English</button>
 </div></div>
 <div class="pair">
-<button id="fcAgain" class="btn">Again</button>
-<button id="fcGot" class="btn pri">Got it</button>
+<button id="fcAgain" class="btn" aria-label="Again: add to review stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg></button>
+<button id="fcGot" class="btn pri" aria-label="Got it">OK</button>
 </div>
 <p class="fc-tip stackrow"><button id="fcStack" type="button" disabled aria-label="Review stack, 0 cards"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect class="c3" x="8.5" y="2.5" width="14" height="10" rx="2"/><rect class="c2" x="6" y="6.5" width="14" height="10" rx="2"/><rect class="c1" x="3.5" y="10.5" width="14" height="10" rx="2"/></svg><span id="fcStackN">0</span></button></p>
 <p class="fc-tip" id="fcTip">Tap the card to flip · hold a French verb for its forms</p>
@@ -390,6 +390,10 @@ h1{text-wrap:balance;margin:2px 0 0}
 .tipico{display:inline-block;vertical-align:-3px;width:15px;height:14px;margin:0 1px}
 .tipico svg{width:15px;height:14px;display:block}
 .tipico svg rect{fill:var(--page)}
+#fcAgain{display:flex;align-items:center;justify-content:center}
+#fcAgain svg{width:32px;height:30px;display:block}
+#fcAgain svg rect{fill:var(--beige)}
+#fcGot{letter-spacing:.04em}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
