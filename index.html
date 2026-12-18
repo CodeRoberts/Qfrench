@@ -1111,7 +1111,12 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #splash img{width:132px;height:132px;border-radius:28px;animation:spIn .8s ease both}
 #splashNav{display:flex;flex-direction:column;align-items:center;gap:2px}
 #splashNav button{background:none;border:0;box-shadow:none;border-radius:10px;min-height:44px;padding:10px 28px;font-family:var(--ui);font-size:14px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--nav-on);cursor:pointer;opacity:0;animation:spIn .6s ease forwards;-webkit-tap-highlight-color:transparent}
-#splashNav button:nth-child(1){animation-delay:.9s}#splashNav button:nth-child(2){animation-delay:1.05s}#splashNav button:nth-child(3){animation-delay:1.2s}#splashNav button:nth-child(4){animation-delay:1.35s}#splashNav button:nth-child(5){animation-delay:1.5s}
+#splashNav button:nth-child(1){animation-delay:.9s}#splashNav button:nth-child(2){animation-delay:1.05s}#splashNav button:nth-child(3){animation-delay:1.2s}#splashNav button:nth-child(4){animation-delay:1.35s}#splashNav button:nth-child(5){animation-delay:1.5s}#splashNav button:nth-child(6){animation-delay:1.65s;margin-top:14px;color:var(--nav)}
+#aboutSheet{position:fixed;inset:0;z-index:60;background:rgba(30,24,16,.42);display:flex;align-items:center;justify-content:center;padding:28px 14px}
+#aboutCard{width:100%;max-width:440px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);color:var(--text);border-radius:16px;border:1px solid var(--hair);box-shadow:var(--lift);padding:14px 18px 12px;font-family:var(--ui);font-size:15px;line-height:1.5}
+#aboutCard .lh{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--nav);margin:0 0 8px}
+#aboutCard p{margin:0 0 10px}
+#aboutCard .x{font-size:12px;color:var(--nav);text-align:center;margin:14px 0 0}
 #splashNav button:active{color:var(--text)}
 @keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #splash.again img,#splash.again #splashNav button{animation:none;opacity:1}
@@ -1120,9 +1125,11 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #homeBtn svg{width:19px;height:19px;display:block}
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button{animation:none;opacity:1}}
 </style>
-<div id="splash"><img src="icon-512.png" alt="Qfrench"><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button></div></div>
+<div id="splash"><img src="icon-512.png" alt="Qfrench"><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Type</button><button data-go="cjFlash">Cards</button><button data-go="navStories">Stories</button><button id="aboutBtn">About</button></div></div>
+<div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><p class="lh">About</p><div id="aboutText"><p>Placeholder text</p></div><p class="x">Tap to close</p></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
-Array.prototype.forEach.call(s.querySelectorAll("button"),function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-go"));if(t)t.click();window.scrollTo(0,0);s.classList.add("out");setTimeout(function(){if(s.classList.contains("out"))s.hidden=true},400)}});
+var ab=document.getElementById("aboutSheet"),abAt=0;document.getElementById("aboutBtn").onclick=function(){document.getElementById("aboutCard").scrollTop=0;abAt=Date.now();ab.hidden=false};ab.onclick=function(){if(Date.now()-abAt<400)return;ab.hidden=true};
+Array.prototype.forEach.call(s.querySelectorAll("button[data-go]"),function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-go"));if(t)t.click();window.scrollTo(0,0);s.classList.add("out");setTimeout(function(){if(s.classList.contains("out"))s.hidden=true},400)}});
 var box=document.getElementById("navRow");if(box){var h=document.createElement("button");h.id="homeBtn";h.type="button";h.setAttribute("aria-label","Home");
 h.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
 h.onclick=function(){try{if(window.QF&&window.QF.hush)window.QF.hush()}catch(e){}["vSheet","libSheet"].forEach(function(i){var x=document.getElementById(i);if(x)x.hidden=true});if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();s.classList.add("again");s.hidden=false;void s.offsetWidth;s.classList.remove("out")};
