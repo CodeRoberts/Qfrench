@@ -521,7 +521,7 @@ var imm=tense==="imp",cdm=tense==="cond",ipm=tense==="imper",fpm=tense==="fp"||i
 var a=(alt>0&&ALT[v]&&!(ipm&&IMPO[v]))?ALT[v][alt-1]:null,xv=(a&&a.ev)||x[1],ob=(a&&a.ev)?a.ev.split("/")[0]:(o.en||x[1].split("/")[0]);
 var comp=(a?a.fr:(pcm&&d.fr2)?d.fr2:(fpm&&o.fr2)?o.fr2:x[0]).split("~");comp=(p>=3&&comp[1])?comp[1]:comp[0];
 if(imm){ev=o.prog!==undefined?((p===0||p===2)?"was":"were")+(o.prog?" "+o.prog:""):"used to "+ob}
-else if(cdm){ev="would "+ob}
+else if(cdm){ev=v==="pouvoir"?"could":v==="devoir"?"should":"would "+ob}
 else if(ipm){ev=ob}
 else if(fpm){ev=BE[p]+" going to "+ob}
 else if(pcm){var e=((a&&a.past)||d.en).split("/");ev=e.length===2?((p===0||p===2)?e[0]:e[1]):e[0]}
