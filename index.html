@@ -36,7 +36,7 @@ main{max-width:480px;margin:0 auto;padding:10px 14px 14px}
 <button id="cjType">Write</button>
 <button id="cjFlash">Review</button>
 <button id="navStories">Read</button>
-</div><div id="sndBox"><button id="sndBtn" hidden aria-label="Turn on sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><div id="sndSlot" hidden></div></div></div>
+</div><button id="voiceBtnTop" class="vt" hidden></button><div id="sndBox"><button id="sndBtn" hidden aria-label="Turn on sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><div id="sndSlot" hidden></div></div></div>
 <div id="diag" hidden></div>
 <div id="verbsV">
 
@@ -381,6 +381,11 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcStack.on{color:var(--accent)}
 #fcStack.on svg rect{fill:var(--sand)}
 #fcStack.on #fcStackN{font-weight:600}
+#voiceBtn,#voiceBtn2,#voiceBtn3{display:none!important}
+#voiceBtnTop{flex:0 0 18px;width:18px;min-width:0;height:34px;padding:0;margin:0 -6px 4px -2px;display:flex;align-items:center;justify-content:center;font-size:20px}
+#sndBox{width:34px;flex-basis:34px}
+#voiceBtnTop[hidden]{display:flex;visibility:hidden}
+#navRow.inlist #voiceBtnTop{visibility:hidden}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -869,7 +874,7 @@ function hint(){
 var ok=!!(useVoice()||ttsCap),off=needTap();$("hintT").classList.remove("warn");$("fcTip").classList.remove("warn");
 $("sndBtn").hidden=!ok||platDrawn||!sndWanted;
 changed();
-var cv=(!!ttsCap&&!ttsBad)||(useVoice()&&dvoices.length>1);["voiceBtn","voiceBtn2","voiceBtn3"].forEach(function(b){$(b).hidden=!cv;$(b).className="vt";$(b).setAttribute("aria-label","Voice: "+((ttsCap&&!ttsBad)?vname():(voice?voice.name:""))+". Tap to switch.");$(b).textContent=vsym()});$("sndBtn").className=sndOn?"on":"";
+var cv=(!!ttsCap&&!ttsBad)||(useVoice()&&dvoices.length>1);["voiceBtn","voiceBtn2","voiceBtn3","voiceBtnTop"].forEach(function(b){$(b).hidden=!cv;$(b).className="vt";$(b).setAttribute("aria-label","Voice: "+((ttsCap&&!ttsBad)?vname():(voice?voice.name:""))+". Tap to switch.");$(b).textContent=vsym()});$("sndBtn").className=sndOn?"on":"";
 $("hintT").textContent=off?"Tap speaker icon for sound":ok?"Tap a paragraph to flip it · hold to hear the French":"Tap a paragraph to flip it to English";
 $("fcTip").textContent=off?"Tap speaker icon for sound":ok?"Tap to flip · hold the verb for its forms, or the card to hear it":"Tap the card to flip · hold a French verb for its forms";
 }
@@ -1102,7 +1107,7 @@ try{if(vsel)localStorage.setItem("qf-voice",vsel);else localStorage.removeItem("
 else if(dvoices.length>1){voice=dvoices[(dvoices.indexOf(voice)+1)%dvoices.length];dname=voice.name;try{localStorage.setItem("qf-dvoice",dname)}catch(e){}}
 hush();hint();
 }
-$("voiceBtn").onclick=nextVoice;$("voiceBtn2").onclick=nextVoice;$("voiceBtn3").onclick=nextVoice;
+$("voiceBtn").onclick=nextVoice;$("voiceBtn2").onclick=nextVoice;$("voiceBtn3").onclick=nextVoice;$("voiceBtnTop").onclick=nextVoice;
 $("sndBtn").onclick=function(){voiceBad=false;ttsBad=false;
 if(!ttsCap){if(!voice)pickVoice();if(voice){hush();sndOn=true;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;u.voice=voice;u.lang=voice.lang;synth.speak(u)}catch(e){}hint();return}}
 speakText("Bonjour ! Le son fonctionne.",null)};
@@ -1121,6 +1126,7 @@ function sec(s){
 $("verbsV").hidden=s!=="verbs";$("listV").hidden=s!=="list";$("storiesV").hidden=s!=="stories";$("vSheet").hidden=true;$("libSheet").hidden=true;
 $("navStories").className=s==="stories"?"on":"";$("navList").className=s==="list"?"on":"";
 if(s!=="verbs")V.forEach(function(i){$(i).className=""});
+$("navRow").classList.toggle("inlist",s==="list");
 if(window.QF){window.QF.hush();window.QF.place(s!=="list")}
 try{localStorage.setItem("qf-section",s)}catch(e){}
 window.scrollTo(0,0);
