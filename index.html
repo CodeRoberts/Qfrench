@@ -139,6 +139,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <div id="fcChart" role="dialog" aria-label="Conjugation chart"><h3 id="fcChartT"></h3><div class="g" id="fcChartG" lang="fr"></div><div class="x" id="fcChartX"></div></div>
 </div>
 <div class="pair">
+<button id="fcBack" class="btn" aria-label="Back to the previous card" disabled><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 12H5"/><path d="M11.5 5.5 5 12l6.5 6.5"/></svg></button>
 <button id="fcAgain" class="btn" aria-label="Add to repeat stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg></button>
 <button id="fcGot" class="btn pri" aria-label="Got it, next card"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 12h16.5"/><path d="M14.5 5.5 21 12l-6.5 6.5"/></svg></button>
 </div>
@@ -211,7 +212,7 @@ h1{font-size:21px;font-weight:500;margin:6px 0 0}
 .para{display:block;width:100%;text-align:left;font-size:17px;line-height:1.45;padding:10px 13px;margin:0 0 8px;border-radius:12px;border:1px solid var(--sand);cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .para.fr{background:var(--beige);color:var(--ink)}
 .para.en{background:var(--card);color:var(--text)}
-.para.turn{transform:perspective(1100px) rotateY(90deg)}
+.para.turn{transform:perspective(1100px) rotateX(90deg)}
 .para{-webkit-touch-callout:none}
 .para.say{outline:2px solid var(--sand-d);outline-offset:1px}
 #toQuiz{margin-top:6px}
@@ -423,7 +424,7 @@ h1{text-wrap:balance;margin:2px 0 0}
 #listV .sides .modes button{flex:none;min-height:0;background:none;border:0;box-shadow:none;border-radius:0;padding:10px 0;margin:0;font-family:var(--ui);font-weight:400;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #listV .sides .modes button.on{font-weight:700;color:var(--nav-on);background:none}
 #listV .sides .modes #ordEn::before{content:"|";font-weight:400;color:var(--nav);margin:0 6px}
-.para{transform:perspective(1100px) rotateY(0deg)}
+.para{transform:perspective(1100px) rotateX(0deg);transition:transform .24s ease}
 #verbsV{padding-top:14px}
 #verbsV.typing{padding-top:10px}
 .btn,.pri,.okb,.badb{border:0;box-shadow:none;transition:filter .1s}
@@ -440,6 +441,11 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcClear{background:none;border:0;box-shadow:none;padding:10px 6px;margin:0;min-height:0;font-family:var(--ui);font-size:12px;font-weight:400;font-style:normal;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #fcClear:active{color:var(--nav-on)}
 #fcClear[hidden]{display:none}
+#fcBack{display:flex;align-items:center;justify-content:center;flex:0 0 76px;width:76px;height:76px;min-height:76px;padding:0;margin:0;border:0;box-shadow:none;border-radius:50%;background:var(--sand-d);color:var(--text);-webkit-tap-highlight-color:transparent}
+#fcBack svg{width:42px;height:39px;display:block}
+#fcBack:disabled{opacity:.4}
+#fcWrap .pair{gap:34px}
+@media (max-width:379px){#fcWrap .pair{gap:26px}}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -577,13 +583,14 @@ return [v,tn==="imper"?[1,3,4][Math.floor(Math.random()*3)]:Math.floor(Math.rand
 });
 }
 function refill(){if(mode==="flash"&&!inStack&&queue.length<5)queue=queue.concat(deal(12))}
-var stack=[],inStack=false,mainQ=null;
+var stack=[],inStack=false,mainQ=null,hist=[];
+function updBack(){$("fcBack").disabled=!hist.length}
 function skey(c){return c[0]+"|"+c[1]+"|"+c[2]+"|"+(c[3]||0)}
 function saveStack(){try{localStorage.setItem("qf-stack",JSON.stringify(stack))}catch(e){}}
 function loadStack(){try{var a=JSON.parse(localStorage.getItem("qf-stack")||"[]");if(Array.isArray(a))stack=a.filter(function(c){return Array.isArray(c)&&C[c[0]]&&c[1]>=0&&c[1]<6&&ALLT.indexOf(c[2])>=0&&(c[2]!=="imper"||(!IMPSKIP[c[0]]&&[1,3,4].indexOf(c[1])>=0))}).map(function(c){return [c[0],c[1],c[2],(c[3]>0&&ALT[c[0]]&&c[3]<=ALT[c[0]].length)?c[3]:0]})}catch(e){stack=[]}}
-function updStack(){var b=$("fcStack"),n=inStack?queue.length:stack.length;$("fcClear").hidden=!inStack;$("fcStackN").textContent=n;b.classList.toggle("has",n>0);if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Going through the repeat stack, "+n+" left. Tap to return to all cards")}else{b.disabled=!n;b.classList.remove("on");b.setAttribute("aria-label","Repeat stack, "+n+(n===1?" card":" cards"))}}
-function exitStack(){inStack=false;queue=(mainQ&&mainQ.length)?mainQ:deal(12);mainQ=null;refill();show(false)}
-function start(){inStack=false;mainQ=null;again=false;tsel=$("cjTense").value;save();queue=deal(12);total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
+function updStack(){updBack();var b=$("fcStack"),n=inStack?queue.length:stack.length;$("fcClear").hidden=!inStack;$("fcStackN").textContent=n;b.classList.toggle("has",n>0);if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Going through the repeat stack, "+n+" left. Tap to return to all cards")}else{b.disabled=!n;b.classList.remove("on");b.setAttribute("aria-label","Repeat stack, "+n+(n===1?" card":" cards"))}}
+function exitStack(){hist=[];inStack=false;queue=(mainQ&&mainQ.length)?mainQ:deal(12);mainQ=null;refill();show(false)}
+function start(){hist=[];inStack=false;mainQ=null;again=false;tsel=$("cjTense").value;save();queue=deal(12);total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
 function retry(){again=true;queue=wrong.slice();total=queue.length;done=0;right=0;tries=0;missed={};wrong=[];show(false)}
 function show(focus){
 locked=false;answered=false;cardLook();if(window.QF&&window.QF.busy())window.QF.hush();
@@ -676,9 +683,14 @@ $("fcIn").onclick=flip;
 $("fcIn").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
 $("fcFr").onclick=function(){side="fr";save();card()};
 $("fcEn").onclick=function(){side="en";save();card()};
-$("fcGot").onclick=function(){var c=queue.shift();if(inStack){var k=skey(c);stack=stack.filter(function(s){return skey(s)!==k});saveStack();if(!queue.length){exitStack();return}}refill();show(false)};
-$("fcAgain").onclick=function(){var c=queue.shift();if(inStack){queue.push(c)}else{var k=skey(c);if(!stack.some(function(s){return skey(s)===k}))stack.push(c);saveStack();refill()}show(false)};
-$("fcStack").onclick=function(){if(inStack){exitStack();return}if(!stack.length)return;mainQ=queue;queue=stack.slice();inStack=true;show(false)};
+$("fcGot").onclick=function(){var c=queue.shift();if(inStack){var k=skey(c),ix=-1;stack.forEach(function(s,i){if(skey(s)===k)ix=i});if(ix>=0)stack.splice(ix,1);hist.push({c:c,a:"gotS",ix:ix});saveStack();if(!queue.length){exitStack();return}}else{hist.push({c:c,a:"got"});refill()}if(hist.length>60)hist.shift();show(false)};
+$("fcAgain").onclick=function(){var c=queue.shift();if(inStack){queue.push(c);hist.push({c:c,a:"againS"})}else{var k=skey(c),added=!stack.some(function(s){return skey(s)===k});if(added)stack.push(c);hist.push({c:c,a:"again",added:added});saveStack();refill()}if(hist.length>60)hist.shift();show(false)};
+$("fcBack").onclick=function(){var h=hist.pop();if(!h)return;var k=skey(h.c);
+if(h.a==="againS"){var j=-1;queue.forEach(function(s,i){if(skey(s)===k)j=i});if(j>=0)queue.splice(j,1);queue.unshift(h.c)}
+else if(h.a==="gotS"){if(h.ix>=0)stack.splice(Math.min(h.ix,stack.length),0,h.c);queue.unshift(h.c);saveStack()}
+else{if(h.a==="again"&&h.added){stack=stack.filter(function(s){return skey(s)!==k});saveStack()}queue.unshift(h.c)}
+show(false)};
+$("fcStack").onclick=function(){if(inStack){exitStack();return}if(!stack.length)return;hist=[];mainQ=queue;queue=stack.slice();inStack=true;show(false)};
 $("fcClear").onclick=function(){if(!inStack)return;stack=[];saveStack();exitStack()};
 loadStack();
 $("cjSet").onchange=start;
@@ -915,7 +927,7 @@ p.value=String(cur);
 function setPara(el,i){var s=stories[cur].paras[i],l=side[i];el.className="para "+l;el.lang=l;el.textContent=s[l]}
 function flipPara(el,i){
 el.classList.add("turn");
-setTimeout(function(){side[i]=side[i]==="fr"?"en":"fr";setPara(el,i)},150);
+setTimeout(function(){side[i]=side[i]==="fr"?"en":"fr";setPara(el,i)},240);
 }
 /* ---- Reading a paragraph aloud in French: press and hold ---- */
 var voice=null,ttsCap=null,speaking=null,holdT=null,heldP=false,armed=null,hx=0,hy=0,synth=null;
