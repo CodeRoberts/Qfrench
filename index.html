@@ -1281,6 +1281,8 @@ box.insertBefore(h,box.firstChild)}})();</script>
 #nOrdEn::before,#nWAct::before,#nWLrn::before{content:"|";font-weight:400;color:var(--nav);margin:0 6px}
 #nListV #nWhich{margin-top:-6px}
 .nrow{touch-action:pan-y}
+#nApp{overflow-x:hidden}
+#nList{overflow-x:clip}
 .nempty{margin:26px 0;text-align:center;font-family:var(--ui);font-size:13px;color:var(--nav);line-height:1.5}
 #nRule{margin:0 0 8px;text-align:center}
 #nRule[hidden]{display:none}
@@ -1484,7 +1486,10 @@ el.addEventListener("pointermove",function(e){if(!dn||!can||el.classList.contain
 if(!sw){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.5&&dx*can>0){sw=true;moved=true;try{el.setPointerCapture(e.pointerId)}catch(x){}el.style.transition="none"}else return}
 var d=Math.max(0,dx*can);el.style.transform="translateX("+(d*can)+"px)";el.style.opacity=String(Math.max(.25,1-d/260))});
 el.addEventListener("pointerup",function(e){end(e,false)});
-el.addEventListener("pointercancel",function(e){end(e,true)});
+el.addEventListener("pointercancel",function(e){end(e,Math.max(0,(e.clientX-sx)*can)<70)});
+var tx=0,ty=0,tk=false;
+el.addEventListener("touchstart",function(e){var p=e.touches[0];tx=p.clientX;ty=p.clientY;tk=false},{passive:true});
+el.addEventListener("touchmove",function(e){if(!can)return;var p=e.touches[0],dx=p.clientX-tx,dy=p.clientY-ty;if(!tk&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)*1.5&&dx*can>0)tk=true;if(tk&&e.cancelable)e.preventDefault()},{passive:false});
 el.addEventListener("contextmenu",function(e){e.preventDefault()});
 el.onclick=function(){if(moved){moved=false;return}if(el.classList.contains("turn"))return;el.classList.add("turn");setTimeout(function(){side=side==="fr"?"en":"fr";put(el,n,side);if(retired[n.w]&&which==="all")el.classList.add("ret")},200)};
 box.appendChild(el)});
