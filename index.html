@@ -1255,17 +1255,44 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 #homeBtn svg{width:19px;height:19px;display:block}
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button,#logoFlip{animation:none;opacity:1}}
 </style>
-<div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Write</button><button data-go="cjFlash">Review</button><button data-go="navStories">Read</button><button id="aboutBtn">About</button></div></div>
+<div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Write</button><button data-go="cjFlash">Review</button><button data-go="navStories">Read</button></div></div>
 <div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><div id="aboutText"><p>The 100 most common French verbs, unleashed on a playground for practicing the six most common verb forms. The stories are set in Montreal, and the language is modern Québécois.</p><p>Tap to flip. Hold to hear things spoken. Toggle <span class="sy">&#9794;&#xFE0E;</span> and <span class="sy">&#9792;&#xFE0E;</span> to switch between male and female voices.</p><p>There are no graded tests, only quizzes you can take and retake as many times as you’d like. Experiment, and enjoy.</p></div><p class="x">Tap to close</p></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
 var lf=document.getElementById("logoFlip");lf.onclick=function(){lf.classList.toggle("flip")};
-var ab=document.getElementById("aboutSheet"),abAt=0;document.getElementById("aboutBtn").onclick=function(){document.getElementById("aboutCard").scrollTop=0;abAt=Date.now();ab.hidden=false;void ab.offsetWidth;ab.classList.add("show")};ab.onclick=function(){if(Date.now()-abAt<600)return;ab.classList.remove("show");setTimeout(function(){if(!ab.classList.contains("show"))ab.hidden=true},600)};
+var ab=document.getElementById("aboutSheet"),abAt=0;window.QFabout=function(){document.getElementById("aboutCard").scrollTop=0;abAt=Date.now();ab.hidden=false;void ab.offsetWidth;ab.classList.add("show")};ab.onclick=function(){if(Date.now()-abAt<600)return;ab.classList.remove("show");setTimeout(function(){if(!ab.classList.contains("show"))ab.hidden=true},600)};
 Array.prototype.forEach.call(s.querySelectorAll("button[data-go]"),function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-go"));if(t)t.click();window.scrollTo(0,0);s.classList.add("out");setTimeout(function(){if(s.classList.contains("out"))s.hidden=true},400)}});
 var box=document.getElementById("navRow");if(box){var h=document.createElement("button");h.id="homeBtn";h.type="button";h.setAttribute("aria-label","Home");
 h.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
 h.onclick=function(){try{if(window.QF&&window.QF.hush)window.QF.hush()}catch(e){}["vSheet","libSheet"].forEach(function(i){var x=document.getElementById(i);if(x)x.hidden=true});if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();s.classList.add("again");s.hidden=false;void s.offsetWidth;s.classList.remove("out")};
 box.insertBefore(h,box.firstChild)}})();</script>
 <style>
+#nouns{position:fixed;inset:0;z-index:52;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 0 6vh;transition:opacity .35s ease}
+#nouns.out{opacity:0;pointer-events:none}
+#nouns img{width:132px;height:132px;border-radius:28px;animation:spIn .8s ease both}
+#nounsNav{display:flex;flex-direction:column;align-items:center;gap:2px}
+#nounsNav button{background:none;border:0;box-shadow:none;border-radius:10px;min-height:44px;padding:10px 28px;font-family:var(--ui);font-size:14px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--nav-on);cursor:pointer;opacity:0;animation:spIn .6s ease forwards;-webkit-tap-highlight-color:transparent}
+#nounsNav button:nth-child(1){animation-delay:.9s}#nounsNav button:nth-child(2){animation-delay:1.05s}#nounsNav button:nth-child(3){animation-delay:1.2s}#nounsNav button:nth-child(4){animation-delay:1.35s}#nounsNav button:nth-child(5){animation-delay:1.5s}#nounsNav button:nth-child(6){animation-delay:1.65s}
+#nounsNav button:active{color:var(--text)}
+#nouns.again img,#nouns.again #nounsNav button,#nouns.again #nounsFlip{animation:none;opacity:1}
+#nounsFlip{width:132px;height:132px;padding:0;margin:0;border:0;background:none;box-shadow:none;border-radius:0;min-height:0;perspective:700px;cursor:pointer;animation:spIn .8s ease both;-webkit-tap-highlight-color:transparent}
+#nounsFlip .lf{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+#nounsFlip.flip .lf{transform:rotateY(180deg)}
+#nounsFlip img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;animation:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#nounsFlip .lb{position:absolute;inset:16.6%;border-radius:15px;background:#fff;border:1px solid var(--hair);color:#2B241A;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--study);font-size:15px;line-height:1.3;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#nounsFlip .lb .lh2{font-size:13px;line-height:1.35}
+#nounsTop{display:flex;flex-direction:column;align-items:center}
+#nounsName,#nounsTag{margin:0;font-family:var(--study);color:var(--text);animation:spIn .8s ease .25s both}
+#nounsName{font-size:27px;line-height:1.3;margin-top:10px}
+#nounsFlip{width:88px;height:88px}
+#nounsFlip img{inset:-22px;width:132px;height:132px;max-width:none}
+#nounsFlip .lb{inset:0}
+#nounsName,#nounsTag{position:relative;z-index:2}
+#nounsFlip{position:relative;z-index:1}
+#nounsFlip img{clip-path:inset(16% round 16px);-webkit-clip-path:inset(16% round 16px)}
+#nounsTag{font-size:15px;font-style:italic;color:var(--text2);margin-top:5px;animation-delay:.4s}
+#nouns.again #nounsName,#nouns.again #nounsTag{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){#nounsName,#nounsTag{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#nouns img,#nounsNav button,#nounsFlip{animation:none;opacity:1}}
 #meta{position:fixed;inset:0;z-index:55;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 0 6vh;transition:opacity .35s ease}
 #meta.out{opacity:0;pointer-events:none}
 #meta img{width:132px;height:132px;border-radius:28px;animation:spIn .8s ease both}
@@ -1305,25 +1332,31 @@ box.insertBefore(h,box.firstChild)}})();</script>
 @media (prefers-reduced-motion:reduce){#soonSheet,#soonCard{transition:none}}
 #soonCard .x{font-size:12px;color:var(--nav);text-align:center;margin:14px 0 0}
 #soonCard{text-align:center;max-width:300px}
-#metaBack{position:absolute;top:calc(env(safe-area-inset-top, 0px) + 12px);left:14px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
-#metaBack:active{color:var(--nav-on)}
-#metaBack svg{width:19px;height:19px;display:block}
+.upBtn{position:absolute;top:calc(env(safe-area-inset-top, 0px) + 12px);left:14px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.upBtn:active{color:var(--nav-on)}
+.upBtn svg{width:19px;height:19px;display:block}
 </style>
-<div id="meta"><div id="metaTop"><button id="metaFlip" type="button" aria-label="Qfrench"><span class="lf"><img alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="metaName">Qfrench</p><p id="metaTag" lang="fr">français québécois</p></div><div id="metaNav" role="group" aria-label="Sections"><button data-sec="nouns">Nouns</button><button data-sec="verbs">Verbs</button><button data-sec="adjectives">Adjectives</button></div></div>
+<div id="nouns" hidden class="out"><div id="nounsTop"><button id="nounsFlip" type="button" aria-label="Qfrench"><span class="lf"><img alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="nounsName">Qfrench</p><p id="nounsTag" lang="fr">noms québécois</p></div><div id="nounsNav" role="group"><button data-soon="List">List</button><button data-soon="Choose">Choose</button><button data-soon="Write">Write</button><button data-soon="Review">Review</button></div></div>
+<div id="meta"><div id="metaTop"><button id="metaFlip" type="button" aria-label="Qfrench"><span class="lf"><img alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="metaName">Qfrench</p><p id="metaTag" lang="fr">français québécois</p></div><div id="metaNav" role="group"><button data-sec="nouns">Nouns</button><button data-sec="verbs">Verbs</button><button data-sec="adjectives">Adjectives</button><button id="aboutBtn">About</button></div></div>
 <div id="soonSheet" hidden><div id="soonCard" role="dialog" aria-label="Coming soon"><p id="soonText"></p><p class="x">Tap to close</p></div></div>
-<script>(function(){var m=document.getElementById("meta"),s=document.getElementById("splash");if(!m||!s)return;
-m.querySelector("img").src=s.querySelector("img").src;
-var mf=document.getElementById("metaFlip");mf.onclick=function(){mf.classList.toggle("flip")};
+<script>(function(){var m=document.getElementById("meta"),s=document.getElementById("splash"),n=document.getElementById("nouns");if(!m||!s||!n)return;
+var src=s.querySelector("img").src;[m,n].forEach(function(x){x.querySelector("img").src=src});
+["metaFlip","nounsFlip"].forEach(function(i){var f=document.getElementById(i);f.onclick=function(){f.classList.toggle("flip")}});
 var so=document.getElementById("soonSheet"),soAt=0;
+function soon(txt){document.getElementById("soonText").textContent=txt;soAt=Date.now();so.hidden=false;void so.offsetWidth;so.classList.add("show")}
 so.onclick=function(){if(Date.now()-soAt<600)return;so.classList.remove("show");setTimeout(function(){if(!so.classList.contains("show"))so.hidden=true},600)};
+function open(x){x.hidden=false;x.classList.remove("out");x.classList.add("again");void x.offsetWidth;x.classList.remove("again")}
+function close(x){x.classList.add("out");setTimeout(function(){if(x.classList.contains("out"))x.hidden=true},400)}
+function top(){m.classList.add("again");m.hidden=false;void m.offsetWidth;m.classList.remove("out");setTimeout(function(){if(!m.classList.contains("out")){n.hidden=true;n.classList.add("out")}},400)}
+document.getElementById("aboutBtn").onclick=function(){if(window.QFabout)window.QFabout()};
 Array.prototype.forEach.call(m.querySelectorAll("button[data-sec]"),function(b){b.onclick=function(){var k=b.getAttribute("data-sec");
-if(k==="verbs"){s.hidden=false;s.classList.remove("out");s.classList.add("again");void s.offsetWidth;s.classList.remove("again");m.classList.add("out");setTimeout(function(){if(m.classList.contains("out"))m.hidden=true},400);return}
-document.getElementById("soonText").textContent=(k==="nouns"?"Nouns":"Adjectives")+" are coming soon.";soAt=Date.now();so.hidden=false;void so.offsetWidth;so.classList.add("show")}});
-var bk=document.createElement("button");bk.id="metaBack";bk.type="button";bk.setAttribute("aria-label","Back to Nouns, Verbs and Adjectives");
-bk.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
-bk.onclick=function(){m.classList.add("again");m.hidden=false;void m.offsetWidth;m.classList.remove("out")};
-s.appendChild(bk);
-var hb=document.getElementById("homeBtn");if(hb){var old=hb.onclick;hb.onclick=function(){if(old)old.call(hb);bk.onclick()}}})();</script>
+if(k==="verbs"){n.hidden=true;n.classList.add("out");open(s);close(m);return}
+if(k==="nouns"){open(n);close(m);return}
+soon("Adjectives are coming soon.")}});
+Array.prototype.forEach.call(n.querySelectorAll("button[data-soon]"),function(b){b.onclick=function(){soon("Nouns \u00b7 "+b.getAttribute("data-soon")+" is coming soon.")}});
+var house='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
+[s,n].forEach(function(x){var bk=document.createElement("button");bk.className="upBtn";bk.type="button";bk.setAttribute("aria-label","Home");bk.innerHTML=house;bk.onclick=top;x.appendChild(bk)});
+var hb=document.getElementById("homeBtn");if(hb){var old=hb.onclick;hb.onclick=function(){if(old)old.call(hb);top()}}})();</script>
 <script>
 (function(){
 var el=document.getElementById("offl");function say(m){if(el)el.textContent=m}
