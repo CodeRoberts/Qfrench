@@ -1325,6 +1325,16 @@ box.insertBefore(h,box.firstChild)}})();</script>
 #nqCapRow{order:8;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:8px 0 0;visibility:hidden}
 #nqCapT{background:none;border:0;box-shadow:none;border-radius:0;min-height:0;margin:-4px 0 0;padding:2px 10px 6px;font-family:var(--ui);font-size:12px;font-weight:400;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #nqCapT.on{color:var(--accent)}
+#nqCapRow{order:1;margin:0 0 6px}
+#nqCap{min-height:0;padding:2px 10px 0}
+#nqCap svg{width:28px;height:28px}
+#nqCapT{margin:-1px 0 0;padding:0 10px 2px}
+#nQuizV #nqNext,#nQuizV #nqDone{order:2}
+#nQuizV:not(.typing) #nqOpts{min-height:98px;margin-bottom:6px}
+#nApp #nQuizV.typing #nqCapRow{order:3;margin:8px 0 0}
+#nApp #nQuizV.typing #nqNext{order:4}
+#nApp #nQuizV.typing #nqDone{order:5}
+#nApp #nQuizV.typing #nqStats{order:6}
 #nqCapRow.show{visibility:visible}
 #nfTip .tipico.cap{width:17px;height:15px;vertical-align:-3px}
 #nfTip .tipico.cap svg{width:17px;height:17px;margin-top:-1px}
@@ -1590,8 +1600,9 @@ Array.prototype.forEach.call(box.children,function(c){c.disabled=true;if(c.textC
 capQ();qStats();qLook()}
 function capQ(){var b=$("nqCap"),w=qq[qi],on=!!retired[w];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Learned. Tap to bring this word back":"Mark as learned");$("nqCapT").textContent=on?"learned":"mark as learned";$("nqCapT").classList.toggle("on",on);
 if(!qlock&&!qdone)$("nqNext").style.visibility=on?"visible":"hidden"}
+function capBlur(){if(!qlock&&!qdone&&retired[qq[qi]]){try{$("nqIn").blur()}catch(e){}}}
 $("nqCap").innerHTML=CHK;$("nqCapT").onclick=function(){$("nqCap").click()};
-$("nqCap").onclick=function(){var w=qq[qi];if(!w||qdone)return;if(retired[w])restore(w);else if(!retire(w)){$("nqNote").textContent="Keep at least "+MINACT+" "+LABEL+"s in your drills";return}capQ()};
+$("nqCap").onclick=function(){var w=qq[qi];if(!w||qdone)return;if(retired[w])restore(w);else if(!retire(w)){$("nqNote").textContent="Keep at least "+MINACT+" "+LABEL+"s in your drills";return}capQ();capBlur()};
 function qGrade(ok,note){var n=by[qq[qi]],p=n.s.split("*");qlock=true;if(ok)qright++;else qwrong.push(n.w);
 $("nqFb").textContent=ok?(note||"Correct"):"Not quite: "+full(n);$("nqFb").style.color=ok?"var(--ok)":"var(--bad)";
 var f=$("nqExFr");f.textContent="";f.appendChild(document.createTextNode(p[0]));var em=document.createElement("em");em.textContent=p[1];f.appendChild(em);f.appendChild(document.createTextNode(p[2]||""));$("nqExEn").textContent=n.t;
