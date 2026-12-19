@@ -1704,7 +1704,7 @@ $("nqFb").textContent=ok?(note||"Correct"):"Not quite: "+full(n);$("nqFb").style
 var f=$("nqExFr");f.textContent="";f.appendChild(document.createTextNode(p[0]));var em=document.createElement("em");em.textContent=p[1];f.appendChild(em);f.appendChild(document.createTextNode(p[2]||""));$("nqExEn").textContent=n.t;
 $("nqNext").style.visibility="visible";qLook()}
 function qCheck(){if(qlock){qNext();return}var n=by[qq[qi]],v=norm($("nqIn").value);if(!v){$("nqErr").textContent="Type the "+LABEL+" first";return}
-var want=norm(full(n)),bare=norm(n.w),m=v.match(/^(le|la|les|l'|un|une|des)\s*(.*)$/),art=m?m[1]:"",rest=m?norm(m[2]):v;
+var want=norm(full(n)),bare=norm(n.w),m=v.match(/^(?:(?:le|la|les|un|une|des)\s+|l')/);
 if(n.a&&!m&&v===bare){$("nqErr").textContent="Add the article: le, la or l’";return}
 $("nqIn").disabled=true;try{$("nqIn").blur()}catch(e){}
 var ok=v===want,note="";
