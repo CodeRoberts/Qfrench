@@ -1309,7 +1309,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 #metaBack:active{color:var(--nav-on)}
 #metaBack svg{width:19px;height:19px;display:block}
 </style>
-<div id="meta"><div id="metaTop"><button id="metaFlip" type="button" aria-label="Qfrench"><span class="lf"><img alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="metaName">Qfrench</p><p id="metaTag" lang="fr">verbes québécois</p></div><div id="metaNav" role="group" aria-label="Sections"><button data-sec="nouns">Nouns</button><button data-sec="verbs">Verbs</button><button data-sec="adjectives">Adjectives</button></div></div>
+<div id="meta"><div id="metaTop"><button id="metaFlip" type="button" aria-label="Qfrench"><span class="lf"><img alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="metaName">Qfrench</p><p id="metaTag" lang="fr">français québécois</p></div><div id="metaNav" role="group" aria-label="Sections"><button data-sec="nouns">Nouns</button><button data-sec="verbs">Verbs</button><button data-sec="adjectives">Adjectives</button></div></div>
 <div id="soonSheet" hidden><div id="soonCard" role="dialog" aria-label="Coming soon"><p id="soonText"></p><p class="x">Tap to close</p></div></div>
 <script>(function(){var m=document.getElementById("meta"),s=document.getElementById("splash");if(!m||!s)return;
 m.querySelector("img").src=s.querySelector("img").src;
@@ -1322,7 +1322,8 @@ document.getElementById("soonText").textContent=(k==="nouns"?"Nouns":"Adjectives
 var bk=document.createElement("button");bk.id="metaBack";bk.type="button";bk.setAttribute("aria-label","Back to Nouns, Verbs and Adjectives");
 bk.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
 bk.onclick=function(){m.classList.add("again");m.hidden=false;void m.offsetWidth;m.classList.remove("out")};
-s.appendChild(bk)})();</script>
+s.appendChild(bk);
+var hb=document.getElementById("homeBtn");if(hb){var old=hb.onclick;hb.onclick=function(){if(old)old.call(hb);bk.onclick()}}})();</script>
 <script>
 (function(){
 var el=document.getElementById("offl");function say(m){if(el)el.textContent=m}
