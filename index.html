@@ -1312,7 +1312,8 @@ box.insertBefore(h,box.firstChild)}})();</script>
 .nrow.ret>span:not(.nchk){opacity:.4}
 .nchk{margin-left:auto;padding-left:10px;color:var(--accent);display:flex;align-items:center;align-self:center;flex:none}
 .nchk svg{width:20px;height:20px;display:block}
-.nret svg{width:21px;height:21px;display:block}
+.nret svg{width:23px;height:23px;display:block}
+#nfTip .tipico.cap svg{width:15px;height:15px}
 #nfRetire{padding:8px}
 #nqFb .nret{display:inline-block;vertical-align:-4px}
 #nqFb .nret svg{width:18px;height:18px}
@@ -1439,7 +1440,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 (function(){var N=window.QF_NOUNS,box=document.getElementById("nList"),ord="fr";
 /* ---- retired nouns: left out of Choose, Write and Review, kept (faded) in List ---- */
 var retired={},MINACT=12,onRetire=function(){},K="n",LABEL="noun";
-var CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16 9.6"/></svg>';
+var CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 5 2 9l10 4 10-4v6"/><path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4"/></svg>';
 function saveRet(){try{localStorage.setItem("qf-"+K+"retired",JSON.stringify(Object.keys(retired)))}catch(e){}}
 function active(){return N.filter(function(n){return !retired[n.w]})}
 function retire(w){if(retired[w])return true;if(active().length<=MINACT)return false;retired[w]=1;saveRet();onRetire();return true}
@@ -1529,7 +1530,8 @@ t.classList.remove("warn");t.appendChild(document.createTextNode("Tap to flip ·
 var nw=document.createElement("span");nw.style.whiteSpace="nowrap";
 var ar=document.createElement("span");ar.className="tipico arr";ar.innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg>';
 var sp=document.createElement("span");sp.className="tipico";sp.innerHTML=STK.replace('stroke-width="1.5"','stroke-width="1.8"');
-nw.appendChild(ar);nw.appendChild(document.createTextNode(" adds to "));nw.appendChild(sp);nw.appendChild(document.createTextNode(" repeat stack"));t.appendChild(nw)}
+nw.appendChild(ar);nw.appendChild(document.createTextNode(" adds to "));nw.appendChild(sp);nw.appendChild(document.createTextNode(" repeat stack"));t.appendChild(nw);
+t.appendChild(document.createElement("br"));t.appendChild(document.createTextNode("Graduate "));var gc=document.createElement("span");gc.className="tipico cap";gc.innerHTML=CHK;t.appendChild(gc);t.appendChild(document.createTextNode(" a word to remove it from your drills."))}
 try{var src0=$("fcTip");if(src0&&window.MutationObserver)new MutationObserver(tip).observe(src0,{attributes:true,childList:true,characterData:true,subtree:true})}catch(e){}
 /* ---- Choose and Write: twelve questions a round, each asked once ---- */
 var qm="Choose",qq=[],qi=0,qright=0,qwrong=[],qagain=false,qdone=true,qlock=false;
