@@ -1307,18 +1307,21 @@ box.insertBefore(h,box.firstChild)}})();</script>
 #nfTip.warn{color:var(--bad);font-size:13px}
 .nret{background:none;border:0;box-shadow:none;border-radius:0;min-height:0;margin:0;padding:10px 6px;font-family:var(--ui);font-size:12px;font-weight:400;font-style:normal;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nret:active{color:var(--nav-on)}
-#nfRetire{position:absolute;right:calc(50% + 46px);top:50%;transform:translateY(-50%)}
-#nqFb .nret{padding:2px 4px;margin-left:2px}
 .nrow.ret>span:not(.nchk){opacity:.4}
 .nchk{margin-left:auto;padding-left:10px;color:var(--accent);display:flex;align-items:center;align-self:center;flex:none}
 .nchk svg{width:20px;height:20px;display:block}
-.nret svg{width:23px;height:23px;display:block}
-#nfTip .tipico.cap svg{width:15px;height:15px}
-#nfRetire{padding:8px}
-#nqFb .nret{display:inline-block;vertical-align:-4px}
-#nqFb .nret svg{width:18px;height:18px}
-#nqFb .nlearn{display:inline-block;vertical-align:-4px;margin-right:3px;color:var(--accent)}
-#nqFb .nlearn svg{width:18px;height:18px;display:block}
+.nret{padding:6px 8px;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+.nret svg{width:32px;height:32px;display:block;stroke-width:1.2}
+.nret svg path{fill:var(--card)}
+.nret.on{color:var(--accent)}
+.nret.on svg path{fill:var(--sand)}
+#nfWrap .stackrow{gap:6px}
+#nfClear{left:calc(50% + 66px)}
+#nqCapRow{order:8;display:flex;justify-content:center;align-items:center;margin:10px 0 0;visibility:hidden}
+#nqCapRow.show{visibility:visible}
+#nfTip .tipico.cap{width:17px;height:15px;vertical-align:-3px}
+#nfTip .tipico.cap svg{width:17px;height:17px;margin-top:-1px}
+#nfTip .tipico.cap svg path{fill:var(--page)}
 .nrow.hold{background:var(--sand)}
 #nCount{margin:0 0 6px;text-align:center;font-family:var(--ui);font-size:12px;color:var(--nav);line-height:1.35}
 #nCount[hidden]{display:none}
@@ -1433,6 +1436,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 <div id="nqTypeBox" style="display:none"><div class="row"><input id="nqIn" type="text" placeholder="le, la or l’ + the noun" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="fr"><button id="nqCheck" class="btn pri">Check</button></div><div id="nqErr" role="alert"></div></div>
 <button id="nqNext" class="btn pri wide">Next</button>
 <div id="nqDone"><div id="nqRetry" style="display:none"><p id="nqRetryQ"></p><div class="pair"><button id="nqNo" class="btn">No</button><button id="nqYes" class="btn pri">Yes</button></div></div><button id="nqRestart" class="btn pri wide">New round</button></div>
+<p id="nqCapRow"><button id="nqCap" type="button" class="nret"></button></p>
 <p id="nqNote"></p>
 </div>
 </div></div>
@@ -1440,7 +1444,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 (function(){var N=window.QF_NOUNS,box=document.getElementById("nList"),ord="fr";
 /* ---- retired nouns: left out of Choose, Write and Review, kept (faded) in List ---- */
 var retired={},MINACT=12,onRetire=function(){},K="n",LABEL="noun";
-var CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 5 2 9l10 4 10-4v6"/><path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4"/></svg>';
+var CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4"/><path d="M22 9 12 5 2 9l10 4 10-4v6"/></svg>';
 function saveRet(){try{localStorage.setItem("qf-"+K+"retired",JSON.stringify(Object.keys(retired)))}catch(e){}}
 function active(){return N.filter(function(n){return !retired[n.w]})}
 function retire(w){if(retired[w])return true;if(active().length<=MINACT)return false;retired[w]=1;saveRet();onRetire();return true}
@@ -1497,23 +1501,26 @@ el.appendChild(d);
 if(inStack){var mk=document.createElement("span");mk.className="fmark";mk.setAttribute("aria-hidden","true");mk.innerHTML=STK;el.appendChild(mk)}}
 function upd(){$("nfBack").disabled=!hist.length;var b=$("nfStack"),c=inStack?queue.length:stack.length;$("nfClear").hidden=!inStack;$("nfStackN").textContent=c;b.classList.toggle("has",c>0);
 if(inStack){b.disabled=false;b.classList.add("on");b.setAttribute("aria-label","Going through the repeat stack, "+c+" left. Tap to return to all cards")}else{b.disabled=!c;b.classList.remove("on");b.setAttribute("aria-label","Repeat stack, "+c+(c===1?" card":" cards"))}
-$("nfFr").className=side==="fr"?"on":"";$("nfEn").className=side==="en"?"on":""}
+$("nfFr").className=side==="fr"?"on":"";$("nfEn").className=side==="en"?"on":"";
+var cb=$("nfRetire"),con=!!retired[queue[0]];cb.classList.toggle("on",con);cb.setAttribute("aria-pressed",con?"true":"false");cb.setAttribute("aria-label",con?"Graduated. Tap to bring this word back":"Graduate this word")}
 var holdT=null,armed=false,held=false,hx=0,hy=0;
 function show(){clearTimeout(holdT);armed=false;held=false;if(window.QF)window.QF.hush();refill();var n=by[queue[0]],inn=$("nfIn");
 inn.classList.remove("say");inn.style.transition="none";inn.classList.remove("flip");void inn.offsetWidth;inn.style.transition="";
 face($("nfA"),side,n,"a");face($("nfB"),side==="fr"?"en":"fr",n,"b");upd()}
 function exitStack(){hist=[];inStack=false;queue=(mainQ&&mainQ.length)?mainQ:[];mainQ=null;show()}
 $("nfGot").onclick=function(){var c=queue.shift();if(inStack){var ix=stack.indexOf(c);if(ix>=0)stack.splice(ix,1);hist.push(c);saveStack();if(!queue.length){exitStack();return}}else hist.push(c);if(hist.length>60)hist.shift();show()};
-$("nfAgain").onclick=function(){var c=queue.shift();if(inStack)queue.push(c);if(stack.indexOf(c)<0){stack.push(c);saveStack()}hist.push(c);if(hist.length>60)hist.shift();show()};
+$("nfAgain").onclick=function(){var c=queue.shift(),gone=!!retired[c];if(inStack&&!gone)queue.push(c);if(!gone&&stack.indexOf(c)<0){stack.push(c);saveStack()}hist.push(c);if(hist.length>60)hist.shift();if(inStack&&!queue.length){exitStack();return}show()};
 $("nfBack").onclick=function(){var c=hist.pop();if(!c)return;if(inStack){var j=queue.indexOf(c);if(j>=0)queue.splice(j,1)}queue.unshift(c);show()};
 $("nfStack").onclick=function(){if(inStack){exitStack();return}if(!stack.length)return;hist=[];mainQ=queue;queue=stack.slice();inStack=true;show()};
 $("nfClear").onclick=function(){if(!inStack)return;stack=[];saveStack();exitStack()};
 function keep(w){return !retired[w]}
 onRetire=function(){queue=queue.filter(keep);if(mainQ)mainQ=mainQ.filter(keep);hist=hist.filter(keep);var sl=stack.length;stack=stack.filter(keep);if(stack.length!==sl)saveStack()};
-var retT=null;$("nfRetire").innerHTML=CHK;
+var retT=null,capLast=null;$("nfRetire").innerHTML=CHK;$("nfStack").parentNode.insertBefore($("nfRetire"),$("nfStack"));
 $("nfRetire").onclick=function(){var b=$("nfRetire"),w=queue[0];if(!w)return;
-if(!retire(w)){b.textContent="Keep "+MINACT+" active";clearTimeout(retT);retT=setTimeout(function(){b.innerHTML=CHK},2200);return}
-if(inStack&&!queue.length){exitStack();return}show()};
+if(retired[w]){restore(w);if(capLast&&capLast.w===w&&capLast.s&&stack.indexOf(w)<0){stack.push(w);saveStack()}capLast=null;upd();return}
+var inS=stack.indexOf(w)>=0;
+if(!retire(w)){var tp=$("nfTip");tp.textContent="Keep at least "+MINACT+" "+LABEL+"s in your drills";clearTimeout(retT);retT=setTimeout(tip,2200);return}
+capLast={w:w,s:inS};queue.unshift(w);upd()};
 function setSide(s){side=s;try{localStorage.setItem("qf-nside",s)}catch(e){}show()}
 $("nfFr").onclick=function(){setSide("fr")};$("nfEn").onclick=function(){setSide("en")};
 var inn=$("nfIn");
@@ -1544,7 +1551,7 @@ function qStart(list){qq=list||pick(12,{w:""}).map(function(n){return n.w});qi=0
 function qAsk(){if(window.QF)window.QF.hush();qlock=false;var n=by[qq[qi]],p=n.s.split("*");
 $("nqCard").querySelector(".card-h").style.display="";$("nqVerb").textContent=n.e;$("nqEn").textContent="";
 $("nqQ").textContent=p[0]+"___"+(p[2]||"");$("nqFb").textContent="";$("nqExFr").textContent="";$("nqExEn").textContent="";
-$("nqNext").style.visibility="hidden";$("nqNext").style.display="";$("nqDone").style.display="none";$("nqErr").textContent="";
+$("nqNext").style.visibility="hidden";$("nqNext").style.display="";$("nqDone").style.display="none";$("nqErr").textContent="";$("nqCapRow").classList.remove("show");$("nqCapRow").style.display="";
 var typing=qm==="Write";$("nQuizV").classList.toggle("typing",typing);$("nqOpts").style.display=typing?"none":"";$("nqTypeBox").style.display=typing?"":"none";
 $("nqNote").textContent=n.fm?(typing?"Type the adjective in the form that fits the sentence":"Choose the form that fits the sentence"):(typing?"Type the French noun with its article":"Choose the French for the word above");
 if(typing){var inp=$("nqIn");inp.value="";inp.disabled=false;$("nqCheck").disabled=false;try{inp.focus({preventScroll:true})}catch(e){inp.focus()}app.scrollTop=0}
@@ -1557,12 +1564,12 @@ box.textContent="";box.classList.toggle("long",labs.some(function(o){return o.le
 labs.forEach(function(o){var b=document.createElement("button");b.className="btn";b.lang="fr";b.textContent=o;b.onclick=function(){if(qlock)return;var ok=o===full(n);
 Array.prototype.forEach.call(box.children,function(c){c.disabled=true;if(c.textContent===full(n))c.classList.add("okb")});if(!ok)b.classList.add("badb");qGrade(ok,"")};box.appendChild(b)})}
 qStats();qLook()}
+function capQ(){var b=$("nqCap"),w=qq[qi],on=!!retired[w];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Graduated. Tap to bring this word back":"Graduate this word")}
+$("nqCap").innerHTML=CHK;
+$("nqCap").onclick=function(){var w=qq[qi];if(!w||qdone)return;if(retired[w])restore(w);else if(!retire(w)){$("nqNote").textContent="Keep at least "+MINACT+" "+LABEL+"s in your drills";return}capQ()};
 function qGrade(ok,note){var n=by[qq[qi]],p=n.s.split("*");qlock=true;if(ok)qright++;else qwrong.push(n.w);
 $("nqFb").textContent=ok?(note||"Correct"):"Not quite: "+full(n);$("nqFb").style.color=ok?"var(--ok)":"var(--bad)";
-if(ok&&!retired[n.w]){var rb=document.createElement("button");rb.type="button";rb.className="nret";rb.setAttribute("aria-label","Mark as learned");rb.innerHTML=CHK;
-rb.addEventListener("pointerdown",function(e){e.stopPropagation()});
-rb.onclick=function(e){e.stopPropagation();if(retire(n.w)){rb.remove();$("nqFb").textContent="Correct · ";var lk=document.createElement("span");lk.className="nlearn";lk.innerHTML=CHK;$("nqFb").appendChild(lk);$("nqFb").appendChild(document.createTextNode("learned"));$("nqFb").style.color="var(--text2)"}else{rb.textContent="Keep "+MINACT+" active";rb.disabled=true}};
-$("nqFb").appendChild(document.createTextNode(" ·"));$("nqFb").appendChild(rb)}
+if(ok){$("nqCapRow").classList.add("show");capQ()}
 var f=$("nqExFr");f.textContent="";f.appendChild(document.createTextNode(p[0]));var em=document.createElement("em");em.textContent=p[1];f.appendChild(em);f.appendChild(document.createTextNode(p[2]||""));$("nqExEn").textContent=n.t;
 $("nqNext").style.visibility="visible";qLook()}
 function qCheck(){if(qlock){qNext();return}var n=by[qq[qi]],v=norm($("nqIn").value);if(!v){$("nqErr").textContent="Type the "+LABEL+" first";return}
@@ -1575,7 +1582,7 @@ qGrade(ok,note)}
 function qNext(){if(qi+1<qq.length){qi++;qAsk();return}
 qdone=true;qlock=false;if(window.QF)window.QF.hush();$("nqCard").classList.remove("live");
 $("nqVerb").textContent="Round complete";$("nqEn").textContent="";$("nqQ").textContent=qright+" of "+qq.length+" correct";$("nqFb").style.color="var(--text2)";$("nqFb").textContent=qagain?"":Math.round(qright/qq.length*100)+"%";
-$("nqExFr").textContent="";$("nqExEn").textContent="";$("nqOpts").style.display="none";$("nqTypeBox").style.display="none";$("nqNext").style.display="none";$("nqNote").textContent="";
+$("nqExFr").textContent="";$("nqExEn").textContent="";$("nqOpts").style.display="none";$("nqTypeBox").style.display="none";$("nqNext").style.display="none";$("nqNote").textContent="";$("nqCapRow").style.display="none";
 $("nqDone").style.display="block";$("nqRetry").style.display=qwrong.length?"":"none";$("nqRestart").style.display=qwrong.length?"none":"";
 $("nqRetryQ").textContent=qwrong.length===1?"Retry the 1 you missed?":"Retry the "+qwrong.length+" you missed?";qStats()}
 $("nqNext").onclick=qNext;$("nqCheck").onclick=qCheck;
@@ -1599,7 +1606,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#nNav button"),function(
 $("nNavRow").classList.toggle("inlist",k==="List");
 if(window.QF)window.QF.place(k!=="List");
 if(quiz){qm=k;qStart()}
-else if(k==="List"){ord="fr";draw()}else{inStack=false;if(mainQ){queue=mainQ;mainQ=null}hist=[];show();tip()}
+else if(k==="List"){ord="fr";draw()}else{queue=queue.filter(keep);if(mainQ)mainQ=mainQ.filter(keep);hist=hist.filter(keep);inStack=false;if(mainQ){queue=mainQ;mainQ=null}hist=[];show();tip()}
 app.scrollTop=0}
 var SETS={nouns:{rows:window.QF_NOUNS,k:"n",label:"noun",tabs:{List:1,Choose:1,Write:1,Review:1}},adverbs:{rows:window.QF_ADVERBS,k:"a",label:"adverb",tabs:{List:1,Review:1}},adjectives:{rows:window.QF_ADJECTIVES,k:"j",label:"adjective",tabs:{List:1,Choose:1,Write:1,Review:1}}},curSet="";
 function loadSet(name){if(name===curSet)return;var S=SETS[name];if(!S)return;curSet=name;N=S.rows;K=S.k;LABEL=S.label;by={};N.forEach(function(n){by[n.w]=n});
