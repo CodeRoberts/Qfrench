@@ -1256,7 +1256,7 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 @media (prefers-reduced-motion:reduce){#splash img,#splashNav button,#logoFlip{animation:none;opacity:1}}
 </style>
 <div id="splash"><div id="splashTop"><button id="logoFlip" type="button" aria-label="Qfrench"><span class="lf"><img src="icon-512.png" alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="splashName">Qfrench</p><p id="splashTag" lang="fr">verbes québécois</p></div><div id="splashNav" role="group" aria-label="Start"><button data-go="navList">List</button><button data-go="cjChoose">Choose</button><button data-go="cjType">Write</button><button data-go="cjFlash">Review</button><button data-go="navStories">Read</button></div></div>
-<div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><div id="aboutText"><p>The 100 most common French verbs, unleashed on a playground for practicing the six most common verb forms. The stories are set in Montreal, and the language is modern Québécois.</p><p>Tap to flip. Hold to hear things spoken. Toggle <span class="sy">&#9794;&#xFE0E;</span> and <span class="sy">&#9792;&#xFE0E;</span> to switch between male and female voices.</p><p>There are no graded tests, only quizzes you can take and retake as many times as you’d like. Experiment, and enjoy.</p></div><p class="x">Tap to close</p></div></div>
+<div id="aboutSheet" hidden><div id="aboutCard" role="dialog" aria-label="About"><div id="aboutText"><p id="aboutLead">The 100 most common verbs, all unleashed on a playground for practicing. The stories are set in Montreal, and the language is modern Québécois.</p><p>Tap to flip. Hold to hear things spoken. Toggle <span class="sy">&#9794;&#xFE0E;</span> and <span class="sy">&#9792;&#xFE0E;</span> to switch between male and female voices.</p><p>There are no graded tests, only quizzes you can take and retake as many times as you’d like. Experiment, and enjoy.</p></div><p class="x">Tap to close</p></div></div>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;
 var lf=document.getElementById("logoFlip");lf.onclick=function(){lf.classList.toggle("flip")};
 var ab=document.getElementById("aboutSheet"),abAt=0;window.QFabout=function(){document.getElementById("aboutCard").scrollTop=0;abAt=Date.now();ab.hidden=false;void ab.offsetWidth;ab.classList.add("show")};ab.onclick=function(){if(Date.now()-abAt<600)return;ab.classList.remove("show");setTimeout(function(){if(!ab.classList.contains("show"))ab.hidden=true},600)};
@@ -1527,7 +1527,11 @@ so.onclick=function(){if(Date.now()-soAt<600)return;so.classList.remove("show");
 function open(x){x.classList.add("again");x.style.transition="none";x.hidden=false;x.classList.remove("out");void x.offsetWidth;x.style.transition=""}
 function close(x){x.classList.add("out");setTimeout(function(){if(x.classList.contains("out"))x.hidden=true},450)}
 function top(){m.classList.add("again");m.hidden=false;void m.offsetWidth;m.classList.remove("out");setTimeout(function(){if(!m.classList.contains("out")){n.hidden=true;n.classList.add("out")}},450)}
-document.getElementById("aboutBtn").onclick=function(){if(window.QFabout)window.QFabout()};
+function lead(){var parts=["The 100 most common verbs"],nn=(window.QF_NOUNS||[]).length,na=(window.QF_ADJECTIVES||[]).length;
+if(nn)parts.push(nn+" most common nouns");if(na)parts.push(na+" most common adjectives");
+var s=parts.length===1?parts[0]:parts.length===2?parts[0]+" and "+parts[1]:parts[0]+", "+parts[1]+", and "+parts[2];
+document.getElementById("aboutLead").textContent=s+", all unleashed on a playground for practicing. The stories are set in Montreal, and the language is modern Québécois."}
+document.getElementById("aboutBtn").onclick=function(){lead();if(window.QFabout)window.QFabout()};
 Array.prototype.forEach.call(m.querySelectorAll("button[data-sec]"),function(b){b.onclick=function(){var k=b.getAttribute("data-sec");
 if(k==="verbs"){n.hidden=true;n.classList.add("out");if(window.QFnouns)window.QFnouns.close();open(s);close(m);return}
 if(k==="nouns"){open(n);close(m);return}
