@@ -1322,7 +1322,9 @@ box.insertBefore(h,box.firstChild)}})();</script>
 .nret.on svg path{fill:var(--sand)}
 #nfWrap .stackrow{gap:6px}
 #nfClear{left:calc(50% + 66px)}
-#nqCapRow{order:8;display:flex;justify-content:center;align-items:center;margin:10px 0 0;visibility:hidden}
+#nqCapRow{order:8;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:8px 0 0;visibility:hidden}
+#nqCapT{background:none;border:0;box-shadow:none;border-radius:0;min-height:0;margin:-4px 0 0;padding:2px 10px 6px;font-family:var(--ui);font-size:12px;font-weight:400;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#nqCapT.on{color:var(--accent)}
 #nqCapRow.show{visibility:visible}
 #nfTip .tipico.cap{width:17px;height:15px;vertical-align:-3px}
 #nfTip .tipico.cap svg{width:17px;height:17px;margin-top:-1px}
@@ -1442,7 +1444,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 <div id="nqTypeBox" style="display:none"><div class="row"><input id="nqIn" type="text" placeholder="le, la or l’ + the noun" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="fr"><button id="nqCheck" class="btn pri">Check</button></div><div id="nqErr" role="alert"></div></div>
 <button id="nqNext" class="btn pri wide">Next</button>
 <div id="nqDone"><div id="nqRetry" style="display:none"><p id="nqRetryQ"></p><div class="pair"><button id="nqNo" class="btn">No</button><button id="nqYes" class="btn pri">Yes</button></div></div><button id="nqRestart" class="btn pri wide">New round</button></div>
-<p id="nqCapRow"><button id="nqCap" type="button" class="nret"></button></p>
+<p id="nqCapRow"><button id="nqCap" type="button" class="nret"></button><button id="nqCapT" type="button">mark as learned</button></p>
 <p id="nqNote"></p>
 </div>
 </div></div>
@@ -1563,17 +1565,17 @@ nw.appendChild(ar);nw.appendChild(document.createTextNode(" adds to "));nw.appen
 t.appendChild(document.createElement("br"));t.appendChild(document.createTextNode("Graduate "));var gc=document.createElement("span");gc.className="tipico cap";gc.innerHTML=CHK;t.appendChild(gc);t.appendChild(document.createTextNode(" a word to remove it from your drills."))}
 try{var src0=$("fcTip");if(src0&&window.MutationObserver)new MutationObserver(tip).observe(src0,{attributes:true,childList:true,characterData:true,subtree:true})}catch(e){}
 /* ---- Choose and Write: twelve questions a round, each asked once ---- */
-var qm="Choose",qq=[],qi=0,qright=0,qwrong=[],qagain=false,qdone=true,qlock=false;
+var qm="Choose",qq=[],qi=0,qright=0,qwrong=[],qagain=false,qdone=true,qlock=false,qskip=0;
 function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").trim()}
 function full(n){return n.x?n.x:n.a?n.a+(n.a==="l'"?"":" ")+n.w:n.w}
 function pick(k,not){var out=[],pool=active().filter(function(n){return n.w!==not.w});if(pool.length<k)pool=N.filter(function(n){return n.w!==not.w});while(out.length<k&&pool.length){out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}return out}
 function qStats(){var tot=qq.length;$("nqProg").textContent=qdone?"":(qi+1)+" / "+tot;$("nqBar").style.width=(tot?Math.round((qdone?tot:qi)/tot*100):0)+"%"}
 function qLook(){var c=$("nqCard");if(qlock&&!qdone&&window.QF&&window.QF.on())c.classList.add("live");else c.classList.remove("live")}
-function qStart(list){qq=list||pick(12,{w:""}).map(function(n){return n.w});qi=0;qright=0;qwrong=[];qagain=!!list;qdone=false;qAsk()}
+function qStart(list){qq=list||pick(12,{w:""}).map(function(n){return n.w});qi=0;qright=0;qwrong=[];qskip=0;qagain=!!list;qdone=false;qAsk()}
 function qAsk(){if(window.QF)window.QF.hush();qlock=false;var n=by[qq[qi]],p=n.s.split("*");
 $("nqCard").querySelector(".card-h").style.display="";$("nqVerb").textContent=n.e;$("nqEn").textContent="";
 $("nqQ").textContent=p[0]+"___"+(p[2]||"");$("nqFb").textContent="";$("nqExFr").textContent="";$("nqExEn").textContent="";
-$("nqNext").style.visibility="hidden";$("nqNext").style.display="";$("nqDone").style.display="none";$("nqErr").textContent="";$("nqCapRow").classList.remove("show");$("nqCapRow").style.display="";
+$("nqNext").style.visibility="hidden";$("nqNext").style.display="";$("nqDone").style.display="none";$("nqErr").textContent="";$("nqCapRow").classList.add("show");$("nqCapRow").style.display="";
 var typing=qm==="Write";$("nQuizV").classList.toggle("typing",typing);$("nqOpts").style.display=typing?"none":"";$("nqTypeBox").style.display=typing?"":"none";
 $("nqNote").textContent=n.fm?(typing?"Type the adjective in the form that fits the sentence":"Choose the form that fits the sentence"):(typing?"Type the French noun with its article":"Choose the French for the word above");
 if(typing){var inp=$("nqIn");inp.value="";inp.disabled=false;$("nqCheck").disabled=false;try{inp.focus({preventScroll:true})}catch(e){inp.focus()}app.scrollTop=0}
@@ -1585,13 +1587,13 @@ for(var i=labs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=labs[i]
 box.textContent="";box.classList.toggle("long",labs.some(function(o){return o.length>13}));
 labs.forEach(function(o){var b=document.createElement("button");b.className="btn";b.lang="fr";b.textContent=o;b.onclick=function(){if(qlock)return;var ok=o===full(n);
 Array.prototype.forEach.call(box.children,function(c){c.disabled=true;if(c.textContent===full(n))c.classList.add("okb")});if(!ok)b.classList.add("badb");qGrade(ok,"")};box.appendChild(b)})}
-qStats();qLook()}
-function capQ(){var b=$("nqCap"),w=qq[qi],on=!!retired[w];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Graduated. Tap to bring this word back":"Graduate this word")}
-$("nqCap").innerHTML=CHK;
+capQ();qStats();qLook()}
+function capQ(){var b=$("nqCap"),w=qq[qi],on=!!retired[w];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Learned. Tap to bring this word back":"Mark as learned");$("nqCapT").textContent=on?"learned":"mark as learned";$("nqCapT").classList.toggle("on",on);
+if(!qlock&&!qdone)$("nqNext").style.visibility=on?"visible":"hidden"}
+$("nqCap").innerHTML=CHK;$("nqCapT").onclick=function(){$("nqCap").click()};
 $("nqCap").onclick=function(){var w=qq[qi];if(!w||qdone)return;if(retired[w])restore(w);else if(!retire(w)){$("nqNote").textContent="Keep at least "+MINACT+" "+LABEL+"s in your drills";return}capQ()};
 function qGrade(ok,note){var n=by[qq[qi]],p=n.s.split("*");qlock=true;if(ok)qright++;else qwrong.push(n.w);
 $("nqFb").textContent=ok?(note||"Correct"):"Not quite: "+full(n);$("nqFb").style.color=ok?"var(--ok)":"var(--bad)";
-if(ok){$("nqCapRow").classList.add("show");capQ()}
 var f=$("nqExFr");f.textContent="";f.appendChild(document.createTextNode(p[0]));var em=document.createElement("em");em.textContent=p[1];f.appendChild(em);f.appendChild(document.createTextNode(p[2]||""));$("nqExEn").textContent=n.t;
 $("nqNext").style.visibility="visible";qLook()}
 function qCheck(){if(qlock){qNext();return}var n=by[qq[qi]],v=norm($("nqIn").value);if(!v){$("nqErr").textContent="Type the "+LABEL+" first";return}
@@ -1601,9 +1603,11 @@ $("nqIn").disabled=true;try{$("nqIn").blur()}catch(e){}
 var ok=v===want,note="";
 if(ok&&String($("nqIn").value).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim()!==full(n).toLowerCase())note="Correct: "+full(n);
 qGrade(ok,note)}
-function qNext(){if(qi+1<qq.length){qi++;qAsk();return}
+function qNext(){if(!qlock&&!qdone){if(!retired[qq[qi]])return;qskip++}
+if(qi+1<qq.length){qi++;qAsk();return}
+var qtot=qq.length-qskip;
 qdone=true;qlock=false;if(window.QF)window.QF.hush();$("nqCard").classList.remove("live");
-$("nqVerb").textContent="Round complete";$("nqEn").textContent="";$("nqQ").textContent=qright+" of "+qq.length+" correct";$("nqFb").style.color="var(--text2)";$("nqFb").textContent=qagain?"":Math.round(qright/qq.length*100)+"%";
+$("nqVerb").textContent="Round complete";$("nqEn").textContent="";$("nqQ").textContent=qtot?qright+" of "+qtot+" correct":"All marked as learned";$("nqFb").style.color="var(--text2)";$("nqFb").textContent=(qagain||!qtot)?"":Math.round(qright/qtot*100)+"%";
 $("nqExFr").textContent="";$("nqExEn").textContent="";$("nqOpts").style.display="none";$("nqTypeBox").style.display="none";$("nqNext").style.display="none";$("nqNote").textContent="";$("nqCapRow").style.display="none";
 $("nqDone").style.display="block";$("nqRetry").style.display=qwrong.length?"":"none";$("nqRestart").style.display=qwrong.length?"none":"";
 $("nqRetryQ").textContent=qwrong.length===1?"Retry the 1 you missed?":"Retry the "+qwrong.length+" you missed?";qStats()}
