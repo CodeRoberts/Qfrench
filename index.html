@@ -1211,7 +1211,7 @@ if(s0!=="verbs")sec(s0);else if(window.QF)window.QF.place(true);
 })();
 </script>
 <style>
-#splash{position:fixed;inset:0;z-index:50;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 0 6vh;transition:opacity .35s ease}
+#splash{position:fixed;inset:0;z-index:50;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:30px;padding:clamp(34px,13vh,120px) 0 0;transition:opacity .4s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash img{width:132px;height:132px;border-radius:28px;animation:spIn .8s ease both}
 #splashNav{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -1444,7 +1444,7 @@ app.scrollTop=0}
 window.QFnouns={open:function(k){borrow(true);app.hidden=false;go(k||"List");var nh=$("nNavRow").offsetHeight;if(nh)$("nAlpha").style.top=(nh-1)+"px"},close:function(){if(app.hidden)return;if(window.QF)window.QF.hush();app.hidden=true;borrow(false)},go:go,built:{List:1,Review:1}};
 })();</script>
 <style>
-#nouns{position:fixed;inset:0;z-index:52;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 0 6vh;transition:opacity .35s ease}
+#nouns{position:fixed;inset:0;z-index:52;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:30px;padding:clamp(34px,13vh,120px) 0 0;transition:opacity .4s ease}
 #nouns.out{opacity:0;pointer-events:none}
 #nouns img{width:132px;height:132px;border-radius:28px;animation:spIn .8s ease both}
 #nounsNav{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -1471,7 +1471,7 @@ window.QFnouns={open:function(k){borrow(true);app.hidden=false;go(k||"List");var
 #nouns.again #nounsName,#nouns.again #nounsTag{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){#nounsName,#nounsTag{animation:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#nouns img,#nounsNav button,#nounsFlip{animation:none;opacity:1}}
-#meta{position:fixed;inset:0;z-index:55;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 0 6vh;transition:opacity .35s ease}
+#meta{position:fixed;inset:0;z-index:55;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:30px;padding:clamp(34px,13vh,120px) 0 0;transition:opacity .4s ease}
 #meta.out{opacity:0;pointer-events:none}
 #meta img{width:132px;height:132px;border-radius:28px;animation:spIn .8s ease both}
 #metaNav{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -1510,24 +1510,23 @@ window.QFnouns={open:function(k){borrow(true);app.hidden=false;go(k||"List");var
 @media (prefers-reduced-motion:reduce){#soonSheet,#soonCard{transition:none}}
 #soonCard .x{font-size:12px;color:var(--nav);text-align:center;margin:14px 0 0}
 #soonCard{text-align:center;max-width:300px}
-.upBtn{position:relative;z-index:2;width:44px;height:34px;margin:14px 0 -10px;animation:spIn .8s ease .55s both;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.upBtn{position:relative;z-index:2;width:48px;height:40px;margin:-22px 0 0;display:flex;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--nav);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .upBtn:active{color:var(--nav-on)}
 .upBtn svg{width:19px;height:19px;display:block}
-.again .upBtn{animation:none;opacity:1}
-@media (prefers-reduced-motion:reduce){.upBtn{animation:none;opacity:1}}
 </style>
 <div id="nouns" hidden class="out"><div id="nounsTop"><button id="nounsFlip" type="button" aria-label="Qfrench"><span class="lf"><img alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="nounsName">Qfrench</p><p id="nounsTag" lang="fr">noms québécois</p></div><div id="nounsNav" role="group"><button data-soon="List">List</button><button data-soon="Choose">Choose</button><button data-soon="Write">Write</button><button data-soon="Review">Review</button></div></div>
 <div id="meta"><div id="metaTop"><button id="metaFlip" type="button" aria-label="Qfrench"><span class="lf"><img alt=""><span class="lb" lang="fr"><span>Choux</span><span class="lh2">❤️</span><span>Chouxette</span></span></span></button><p id="metaName">Qfrench</p><p id="metaTag" lang="fr">français québécois</p></div><div id="metaNav" role="group"><button data-sec="nouns">Nouns</button><button data-sec="verbs">Verbs</button><button data-sec="adjectives">Adjectives</button><button id="aboutBtn">About</button></div></div>
 <div id="soonSheet" hidden><div id="soonCard" role="dialog" aria-label="Coming soon"><p id="soonText"></p><p class="x">Tap to close</p></div></div>
 <script>(function(){var m=document.getElementById("meta"),s=document.getElementById("splash"),n=document.getElementById("nouns");if(!m||!s||!n)return;
 var src=s.querySelector("img").src;[m,n].forEach(function(x){x.querySelector("img").src=src});
-["metaFlip","nounsFlip"].forEach(function(i){var f=document.getElementById(i);f.onclick=function(){f.classList.toggle("flip")}});
+var flips=["logoFlip","metaFlip","nounsFlip"].map(function(i){return document.getElementById(i)});flips.forEach(function(f){f.onclick=function(){var on=!f.classList.contains("flip");flips.forEach(function(g){g.classList.toggle("flip",on)})}});
+[s,n].forEach(function(x){x.classList.add("again")});
 var so=document.getElementById("soonSheet"),soAt=0;
 function soon(txt){document.getElementById("soonText").textContent=txt;soAt=Date.now();so.hidden=false;void so.offsetWidth;so.classList.add("show")}
 so.onclick=function(){if(Date.now()-soAt<600)return;so.classList.remove("show");setTimeout(function(){if(!so.classList.contains("show"))so.hidden=true},600)};
-function open(x){x.hidden=false;x.classList.remove("out");x.classList.add("again");void x.offsetWidth;x.classList.remove("again")}
-function close(x){x.classList.add("out");setTimeout(function(){if(x.classList.contains("out"))x.hidden=true},400)}
-function top(){m.classList.add("again");m.hidden=false;void m.offsetWidth;m.classList.remove("out");setTimeout(function(){if(!m.classList.contains("out")){n.hidden=true;n.classList.add("out")}},400)}
+function open(x){x.classList.add("again");x.style.transition="none";x.hidden=false;x.classList.remove("out");void x.offsetWidth;x.style.transition=""}
+function close(x){x.classList.add("out");setTimeout(function(){if(x.classList.contains("out"))x.hidden=true},450)}
+function top(){m.classList.add("again");m.hidden=false;void m.offsetWidth;m.classList.remove("out");setTimeout(function(){if(!m.classList.contains("out")){n.hidden=true;n.classList.add("out")}},450)}
 document.getElementById("aboutBtn").onclick=function(){if(window.QFabout)window.QFabout()};
 Array.prototype.forEach.call(m.querySelectorAll("button[data-sec]"),function(b){b.onclick=function(){var k=b.getAttribute("data-sec");
 if(k==="verbs"){n.hidden=true;n.classList.add("out");if(window.QFnouns)window.QFnouns.close();open(s);close(m);return}
@@ -1537,7 +1536,7 @@ Array.prototype.forEach.call(n.querySelectorAll("button[data-soon]"),function(b)
 Array.prototype.forEach.call(document.querySelectorAll("#nNav button"),function(b){b.onclick=function(){var k=b.getAttribute("data-n");if(window.QFnouns.built[k])window.QFnouns.go(k);else soon("Nouns \u00b7 "+k+" is coming soon.")}});
 document.getElementById("nHome").onclick=top;
 var house='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg>';
-[s,n].forEach(function(x){var bk=document.createElement("button");bk.className="upBtn";bk.type="button";bk.setAttribute("aria-label","Home");bk.innerHTML=house;bk.onclick=top;x.firstElementChild.appendChild(bk)});
+[s,n].forEach(function(x){var bk=document.createElement("button");bk.className="upBtn";bk.type="button";bk.setAttribute("aria-label","Home");bk.innerHTML=house;bk.onclick=top;x.appendChild(bk)});
 var hb=document.getElementById("homeBtn");if(hb){var old=hb.onclick;hb.onclick=function(){if(old)old.call(hb);top()}}})();</script>
 <script>
 (function(){
