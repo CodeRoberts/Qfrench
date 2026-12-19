@@ -1313,7 +1313,8 @@ box.insertBefore(h,box.firstChild)}})();</script>
 .nret{padding:6px 8px;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
 .nret svg{width:32px;height:32px;display:block;stroke-width:1.2}
 .nret svg path{fill:var(--card)}
-.nret.on{color:var(--accent)}
+.nret{opacity:.6}
+.nret.on{color:var(--accent);opacity:1}
 .nret.on svg path{fill:var(--sand)}
 #nfWrap .stackrow{gap:6px}
 #nfClear{left:calc(50% + 66px)}
@@ -1515,7 +1516,7 @@ $("nfStack").onclick=function(){if(inStack){exitStack();return}if(!stack.length)
 $("nfClear").onclick=function(){if(!inStack)return;stack=[];saveStack();exitStack()};
 function keep(w){return !retired[w]}
 onRetire=function(){queue=queue.filter(keep);if(mainQ)mainQ=mainQ.filter(keep);hist=hist.filter(keep);var sl=stack.length;stack=stack.filter(keep);if(stack.length!==sl)saveStack()};
-var retT=null,capLast=null;$("nfRetire").innerHTML=CHK;$("nfStack").parentNode.insertBefore($("nfRetire"),$("nfStack"));
+var retT=null,capLast=null;$("nfRetire").innerHTML=CHK;
 $("nfRetire").onclick=function(){var b=$("nfRetire"),w=queue[0];if(!w)return;
 if(retired[w]){restore(w);if(capLast&&capLast.w===w&&capLast.s&&stack.indexOf(w)<0){stack.push(w);saveStack()}capLast=null;upd();return}
 var inS=stack.indexOf(w)>=0;
