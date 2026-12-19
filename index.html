@@ -1309,7 +1309,15 @@ box.insertBefore(h,box.firstChild)}})();</script>
 .nret:active{color:var(--nav-on)}
 #nfRetire{position:absolute;right:calc(50% + 46px);top:50%;transform:translateY(-50%)}
 #nqFb .nret{padding:2px 4px;margin-left:2px}
-.nrow.ret{opacity:.38}
+.nrow.ret>span:not(.nchk){opacity:.4}
+.nchk{margin-left:auto;padding-left:10px;color:var(--accent);display:flex;align-items:center;align-self:center;flex:none}
+.nchk svg{width:20px;height:20px;display:block}
+.nret svg{width:21px;height:21px;display:block}
+#nfRetire{padding:8px}
+#nqFb .nret{display:inline-block;vertical-align:-4px}
+#nqFb .nret svg{width:18px;height:18px}
+#nqFb .nlearn{display:inline-block;vertical-align:-4px;margin-right:3px;color:var(--accent)}
+#nqFb .nlearn svg{width:18px;height:18px;display:block}
 .nrow.hold{background:var(--sand)}
 #nCount{margin:0 0 6px;text-align:center;font-family:var(--ui);font-size:12px;color:var(--nav);line-height:1.35}
 #nCount[hidden]{display:none}
@@ -1414,7 +1422,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 <div class="fc"><div class="fc-in" id="nfIn" role="button" tabindex="0" aria-label="Flashcard, tap to flip"><div class="face a" id="nfA"></div><div class="face b" id="nfB"></div></div></div>
 <div class="pair"><button id="nfBack" class="btn" aria-label="Back to the previous card" disabled><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 12H5"/><path d="M11.5 5.5 5 12l6.5 6.5"/></svg></button><button id="nfAgain" class="btn" aria-label="Add to repeat stack"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3.8v16.4"/><path d="M6.5 13.7 13 20.2l6.5-6.5"/></svg></button><button id="nfGot" class="btn pri" aria-label="Got it, next card"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 12h16.5"/><path d="M14.5 5.5 21 12l-6.5 6.5"/></svg></button></div>
 <div class="sides"><span>Open in</span><div class="modes" role="group" aria-label="Starting side"><button id="nfFr" class="on">French</button><button id="nfEn">English</button></div></div>
-<p class="fc-tip stackrow"><button id="nfStack" type="button" disabled aria-label="Repeat stack, 0 cards"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg><span id="nfStackN">0</span></button><button id="nfClear" type="button" hidden>Clear all</button><button id="nfRetire" type="button" class="nret">Retire</button></p>
+<p class="fc-tip stackrow"><button id="nfStack" type="button" disabled aria-label="Repeat stack, 0 cards"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="14" height="10" rx="2"/><rect x="6" y="6.5" width="14" height="10" rx="2"/><rect x="3.5" y="10.5" width="14" height="10" rx="2"/></svg><span id="nfStackN">0</span></button><button id="nfClear" type="button" hidden>Clear all</button><button id="nfRetire" type="button" class="nret" aria-label="Mark as learned"></button></p>
 <p class="fc-tip" id="nfTip"></p>
 </div></div>
 <div id="nQuizV" hidden>
@@ -1431,18 +1439,20 @@ box.insertBefore(h,box.firstChild)}})();</script>
 (function(){var N=window.QF_NOUNS,box=document.getElementById("nList"),ord="fr";
 /* ---- retired nouns: left out of Choose, Write and Review, kept (faded) in List ---- */
 var retired={},MINACT=12,onRetire=function(){},K="n",LABEL="noun";
+var CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16 9.6"/></svg>';
 function saveRet(){try{localStorage.setItem("qf-"+K+"retired",JSON.stringify(Object.keys(retired)))}catch(e){}}
 function active(){return N.filter(function(n){return !retired[n.w]})}
 function retire(w){if(retired[w])return true;if(active().length<=MINACT)return false;retired[w]=1;saveRet();onRetire();return true}
 function restore(w){if(w){delete retired[w]}else retired={};saveRet();onRetire()}
-function counts(){var r=Object.keys(retired).length,c=document.getElementById("nCount");c.hidden=!r;document.getElementById("nCountT").textContent=(N.length-r)+" active · "+r+" retired ·";
-document.getElementById("nHint").textContent="Tap "+(/^[aeiou]/.test(LABEL)?"an ":"a ")+LABEL+" to see it in "+(ord==="fr"?"English":"French")+" · hold to retire or restore it"}
+function counts(){var r=Object.keys(retired).length,c=document.getElementById("nCount");c.hidden=!r;document.getElementById("nCountT").textContent=(N.length-r)+" active · "+r+" learned ·";
+document.getElementById("nHint").textContent="Tap "+(/^[aeiou]/.test(LABEL)?"an ":"a ")+LABEL+" to see it in "+(ord==="fr"?"English":"French")+" · hold to mark it learned"}
 function key(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u0153/g,"oe").toLowerCase()}
 function put(el,n,side){el.textContent="";el.className="nrow "+side;el.lang=side;
 if(side==="fr"){if(n.a){var a=document.createElement("span");a.className="na";a.textContent=n.a;el.appendChild(a)}
 var w=document.createElement("span");w.textContent=n.d||n.w;if(n.a==="l'"){el.style.gap="0"}else{el.style.gap=""}el.appendChild(w);
 if(n.g){var g=document.createElement("span");g.className="ng";g.textContent=n.g==="m"?"m.":"f.";el.appendChild(g)}}
-else{el.style.gap="";var e=document.createElement("span");e.textContent=n.e;el.appendChild(e)}}
+else{el.style.gap="";var e=document.createElement("span");e.textContent=n.e;el.appendChild(e)}
+if(retired[n.w]){var ck=document.createElement("span");ck.className="nchk";ck.setAttribute("role","img");ck.setAttribute("aria-label","Learned");ck.innerHTML=CHK;el.appendChild(ck)}}
 function draw(){var list=N.slice().sort(function(x,y){return ord==="fr"?key(x.w).localeCompare(key(y.w)):key(x.e).localeCompare(key(y.e))});
 box.textContent="";var cur="",have={};list.forEach(function(n){var L=key(ord==="fr"?n.w:n.e).charAt(0).toUpperCase();
 if(L!==cur){cur=L;have[L]=1;var h=document.createElement("div");h.className="nhead";h.id="nL-"+L;h.textContent=L;box.appendChild(h)}
@@ -1452,7 +1462,7 @@ var ht=null,hheld=false,px=0,py=0;
 el.addEventListener("pointerdown",function(e){hheld=false;px=e.clientX;py=e.clientY;clearTimeout(ht);ht=setTimeout(function(){hheld=true;el.classList.add("hold")},450)});
 el.addEventListener("pointermove",function(e){if(Math.abs(e.clientX-px)>8||Math.abs(e.clientY-py)>8){clearTimeout(ht)}});
 el.addEventListener("pointerup",function(){clearTimeout(ht);if(hheld){el.classList.remove("hold");if(retired[n.w]){restore(n.w);counts()}else if(retire(n.w)){counts()}else{document.getElementById("nHint").textContent="Keep at least "+MINACT+" "+LABEL+"s active"}
-el.classList.toggle("ret",!!retired[n.w])}});
+put(el,n,side);el.classList.toggle("ret",!!retired[n.w])}});
 ["pointerleave","pointercancel"].forEach(function(k){el.addEventListener(k,function(){clearTimeout(ht);if(hheld){hheld=false;el.classList.remove("hold")}})});
 el.addEventListener("contextmenu",function(e){e.preventDefault()});
 el.onclick=function(){if(hheld){hheld=false;return}if(el.classList.contains("turn"))return;el.classList.add("turn");setTimeout(function(){side=side==="fr"?"en":"fr";put(el,n,side);if(retired[n.w])el.classList.add("ret")},200)};
@@ -1499,9 +1509,9 @@ $("nfStack").onclick=function(){if(inStack){exitStack();return}if(!stack.length)
 $("nfClear").onclick=function(){if(!inStack)return;stack=[];saveStack();exitStack()};
 function keep(w){return !retired[w]}
 onRetire=function(){queue=queue.filter(keep);if(mainQ)mainQ=mainQ.filter(keep);hist=hist.filter(keep);var sl=stack.length;stack=stack.filter(keep);if(stack.length!==sl)saveStack()};
-var retT=null;
+var retT=null;$("nfRetire").innerHTML=CHK;
 $("nfRetire").onclick=function(){var b=$("nfRetire"),w=queue[0];if(!w)return;
-if(!retire(w)){b.textContent="Keep "+MINACT+" active";clearTimeout(retT);retT=setTimeout(function(){b.textContent="Retire"},2200);return}
+if(!retire(w)){b.textContent="Keep "+MINACT+" active";clearTimeout(retT);retT=setTimeout(function(){b.innerHTML=CHK},2200);return}
 if(inStack&&!queue.length){exitStack();return}show()};
 function setSide(s){side=s;try{localStorage.setItem("qf-nside",s)}catch(e){}show()}
 $("nfFr").onclick=function(){setSide("fr")};$("nfEn").onclick=function(){setSide("en")};
@@ -1547,9 +1557,9 @@ Array.prototype.forEach.call(box.children,function(c){c.disabled=true;if(c.textC
 qStats();qLook()}
 function qGrade(ok,note){var n=by[qq[qi]],p=n.s.split("*");qlock=true;if(ok)qright++;else qwrong.push(n.w);
 $("nqFb").textContent=ok?(note||"Correct"):"Not quite: "+full(n);$("nqFb").style.color=ok?"var(--ok)":"var(--bad)";
-if(ok&&!retired[n.w]){var rb=document.createElement("button");rb.type="button";rb.className="nret";rb.textContent="Retire";
+if(ok&&!retired[n.w]){var rb=document.createElement("button");rb.type="button";rb.className="nret";rb.setAttribute("aria-label","Mark as learned");rb.innerHTML=CHK;
 rb.addEventListener("pointerdown",function(e){e.stopPropagation()});
-rb.onclick=function(e){e.stopPropagation();if(retire(n.w)){rb.remove();$("nqFb").textContent="Correct · retired";$("nqFb").style.color="var(--text2)"}else{rb.textContent="Keep "+MINACT+" active";rb.disabled=true}};
+rb.onclick=function(e){e.stopPropagation();if(retire(n.w)){rb.remove();$("nqFb").textContent="Correct · ";var lk=document.createElement("span");lk.className="nlearn";lk.innerHTML=CHK;$("nqFb").appendChild(lk);$("nqFb").appendChild(document.createTextNode("learned"));$("nqFb").style.color="var(--text2)"}else{rb.textContent="Keep "+MINACT+" active";rb.disabled=true}};
 $("nqFb").appendChild(document.createTextNode(" ·"));$("nqFb").appendChild(rb)}
 var f=$("nqExFr");f.textContent="";f.appendChild(document.createTextNode(p[0]));var em=document.createElement("em");em.textContent=p[1];f.appendChild(em);f.appendChild(document.createTextNode(p[2]||""));$("nqExEn").textContent=n.t;
 $("nqNext").style.visibility="visible";qLook()}
