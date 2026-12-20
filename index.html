@@ -481,6 +481,15 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcTip .tipico.cap svg{width:17px;height:17px;margin-top:-1px}
 #fcTip .tipico.cap svg path{fill:var(--page)}
 #libSheet{z-index:58}
+#soonCard.tip{text-align:left;max-width:340px;padding:22px 22px 12px}
+#soonCard.tip #soonText{margin:0}
+#soonCard.tip span[class^="tp-"]{display:block}
+#soonCard .tp-h{font-family:var(--study);font-size:24px;line-height:1.2;color:var(--text);margin:0 0 2px}
+#soonCard .tp-s{border-top:1px solid var(--hair);margin-top:13px;padding-top:12px}
+#soonCard .tp-l{font-family:var(--ui);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--nav-on);margin:0 0 3px}
+#soonCard .tp-p{font-family:var(--ui);font-size:13.5px;line-height:1.4;color:var(--text2);margin:0 0 3px}
+#soonCard .tp-x{font-family:var(--study);font-size:17px;line-height:1.4;color:var(--text)}
+#soonCard .tp-x i{color:var(--accent)}
 .tipb{display:inline-block;background:none;border:0;box-shadow:none;border-radius:0;min-height:0;margin:0 0 0 6px;padding:2px 6px;vertical-align:-6px;color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:tipIn .35s ease both}
 .tipb svg{width:22px;height:22px;display:block}
 @keyframes tipIn{from{opacity:0;transform:scale(.5)}60%{transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
@@ -700,10 +709,10 @@ var label=queue.length?"Next":"Results";
 if(mode==="choose"){$("cjNext").textContent=label;$("cjNext").style.visibility="visible"}
 else{$("cjCheck").textContent=label}
 }
-var AUXTIP="Avoir or \u00eatre?\n\nMost verbs take avoir:\nj\u2019ai mang\u00e9, tu as vu\n\n\u00catre is for two groups.\n\nReflexive verbs:\nje me suis lev\u00e9\n\nVerbs of coming, going and changing state:\naller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, na\u00eetre, mourir\n\nWith \u00eatre, the participle agrees with the subject:\nelle est all\u00e9e, ils sont partis\n\nWith a direct object, these verbs switch to avoir:\nj\u2019ai sorti les poubelles";
+var AUXTIP='<span class="tp-h"><i>Avoir</i> or <i>\u00eatre</i>?</span><span class="tp-s"><span class="tp-l">Most verbs</span><span class="tp-p">take avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> mang\u00e9 \u00b7 tu <i>as</i> vu</span></span><span class="tp-s"><span class="tp-l">Reflexive verbs</span><span class="tp-p">take \u00eatre.</span><span class="tp-x" lang="fr">je me <i>suis</i> lev\u00e9</span></span><span class="tp-s"><span class="tp-l">Coming, going, changing state</span><span class="tp-p">These take \u00eatre.</span><span class="tp-x" lang="fr">aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, na\u00eetre, mourir</span></span><span class="tp-s"><span class="tp-l">Agreement</span><span class="tp-p">With \u00eatre, the participle agrees with the subject.</span><span class="tp-x" lang="fr">elle est all\u00e9<i>e</i> \u00b7 ils sont parti<i>s</i></span></span><span class="tp-s"><span class="tp-l">With a direct object</span><span class="tp-p">those verbs switch to avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> sorti les poubelles</span></span>';
 function auxTip(){var b=document.createElement("button");b.type="button";b.className="tipb";b.setAttribute("aria-label","Tip: avoir or \u00eatre");
 b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .208a6 6 0 0 1-5.012-2.7A69.74 69.74 0 0 1 7 19c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022 1.867 1.867 0 0 1 2.28.28L8 13"/></svg>';
-b.onclick=function(e){e.stopPropagation();if(window.QFsoon)window.QFsoon(AUXTIP,true)};
+b.onclick=function(e){e.stopPropagation();if(window.QFsoon)window.QFsoon(AUXTIP,true,true)};
 b.addEventListener("pointerdown",function(e){e.stopPropagation()});
 $("cjFb").appendChild(b)}
 function check(){
@@ -1922,7 +1931,7 @@ var src=s.querySelector("img").src;[m,n,av,aj].forEach(function(x){x.querySelect
 var flips=["logoFlip","metaFlip","nounsFlip","adverbsFlip","adjectivesFlip"].map(function(i){return document.getElementById(i)});flips.forEach(function(f){f.onclick=function(){var on=!f.classList.contains("flip");flips.forEach(function(g){g.classList.toggle("flip",on)})}});
 [s,n,av,aj].forEach(function(x){x.classList.add("again")});
 var so=document.getElementById("soonSheet"),soAt=0;
-function soon(txt,rule){document.getElementById("soonCard").classList.toggle("rule",!!rule);document.getElementById("soonCard").scrollTop=0;document.getElementById("soonText").textContent=txt;soAt=Date.now();so.hidden=false;void so.offsetWidth;so.classList.add("show")}
+function soon(txt,rule,html){document.getElementById("soonCard").classList.toggle("rule",!!rule&&!html);document.getElementById("soonCard").classList.toggle("tip",!!html);document.getElementById("soonCard").scrollTop=0;if(html)document.getElementById("soonText").innerHTML=txt;else document.getElementById("soonText").textContent=txt;soAt=Date.now();so.hidden=false;void so.offsetWidth;so.classList.add("show")}
 window.QFsoon=soon;
 so.onclick=function(){if(Date.now()-soAt<600)return;so.classList.remove("show");setTimeout(function(){if(!so.classList.contains("show"))so.hidden=true},600)};
 function open(x){x.classList.add("again");x.style.transition="none";x.hidden=false;x.classList.remove("out");void x.offsetWidth;x.style.transition=""}
