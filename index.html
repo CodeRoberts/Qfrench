@@ -70,7 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <option value="top">Top 20 verbs</option><option value="irr">Irregular and tricky</option><option value="er">Regular -er verbs</option><option value="all" selected>All verbs</option>
 </select>
 <select id="cjTense" aria-label="Tense">
-<option value="pres">Present</option><option value="pc">Passé composé</option><option value="fp">Futur proche</option><option value="imp">Imparfait</option><option value="cond">Conditionnel</option><option value="imper">Impératif</option><option value="both" selected>All</option>
+<option value="pres">Present</option><option value="pc">Passé composé</option><option value="fp">Futur proche</option><option value="fut">Futur simple</option><option value="imp">Imparfait</option><option value="cond">Conditionnel</option><option value="imper">Impératif</option><option value="both" selected>All</option>
 </select>
 </div>
 
@@ -518,7 +518,7 @@ var AV=["ai","as","a","avons","avez","ont"],ET=["suis","es","est","sommes","ête
 IRR.split("|").forEach(function(s){var a=s.split(":"),n=a[0].split("=");C[n[0]]=a[1].split(",");EN[n[0]]=n[1];X[n[0]]=[a[2],a[3],a[4]];irrNames.push(n[0])});
 ERS.split("|").forEach(function(s){var a=s.split(":"),n=a[0].split("="),v=n[0],st=v.slice(0,-2);EN[v]=n[1];X[v]=[a[1],a[2],a[3]];ER.push(v);C[v]=["e","es","e","ons","ez","ent"].map(function(e){return st+e})});
 var $=function(i){return document.getElementById(i)};
-var TN={pres:"Present",pc:"Passé composé",fp:"Futur proche",imp:"Imparfait",cond:"Conditionnel",imper:"Impératif"};
+var TN={pres:"Present",pc:"Passé composé",fp:"Futur proche",fut:"Futur simple",imp:"Imparfait",cond:"Conditionnel",imper:"Impératif"};
 var mode="choose",side="fr",tense="pres",tsel="both",queue=[],total=0,done=0,right=0,tries=0,locked=false,missed={},wrong=[],again=false,answered=false,lastFr="",qn=0;
 function cardLook(){var c=document.getElementById("cjCard");if(!c)return;if(answered&&window.QF&&window.QF.on())c.classList.add("live");else c.classList.remove("live")}
 window.QFchange=cardLook;
@@ -535,6 +535,7 @@ var IMO={"être":{en:"be"},"pouvoir":{fr2:"venir souvent",en:"be able to",en2:"c
 function imp(v,p){var st=v==="être"?"ét":C[v][3].slice(0,-3);if(p===3||p===4){if(/ge$/.test(st))st=st.slice(0,-1);else if(/ç$/.test(st))st=st.slice(0,-1)+"c"}return st+["ais","ais","ait","ions","iez","aient"][p]}
 var FUT={"être":"ser","avoir":"aur","faire":"fer","pouvoir":"pourr","aller":"ir","voir":"verr","savoir":"saur","vouloir":"voudr","venir":"viendr","devoir":"devr","tenir":"tiendr","devenir":"deviendr","revenir":"reviendr","recevoir":"recevr","mourir":"mourr","courir":"courr","envoyer":"enverr","appeler":"appeller","rappeler":"rappeller","acheter":"achèter","payer":"paier","essayer":"essaier"};
 function cond(v,p){var st=FUT[v]||(/re$/.test(v)?v.slice(0,-1):v);return st+["ais","ais","ait","ions","iez","aient"][p]}
+function fut(v,p){var st=FUT[v]||(/re$/.test(v)?v.slice(0,-1):v);return st+["ai","as","a","ons","ez","ont"][p]}
 var IMPX={"être":["sois","soyons","soyez"],"avoir":["aie","ayons","ayez"],"savoir":["sache","sachons","sachez"],"vouloir":["veuille","veuillons","veuillez"]};
 var IMPNONE={"pouvoir":1,"devoir":1,"falloir":1},IMPSKIP={"pouvoir":1,"devoir":1,"vouloir":1,"sembler":1,"paraître":1,"plaire":1,"mourir":1,"connaître":1,"recevoir":1,"tomber":1,"perdre":1,"entendre":1,"habiter":1};
 var IMPO={"être":{fr2:"à l'heure",en:"be",en2:"on time"},"avoir":{fr2:"confiance",en:"have",en2:"faith"},"savoir":{fr2:"la vérité",en:"know",en2:"the truth"},"oublier":{fr2:"le passé",en:"forget",en2:"the past"}};
@@ -542,7 +543,7 @@ function imper(v,p){var k=p===1?0:p===3?1:2;if(IMPX[v])return IMPX[v][k];var f=C
 function PS(){return tense==="imper"?[1,3,4]:[0,1,2,3,4,5]}
 function line(v,i){var f=form(v,i);if(tense==="imper")return "("+CP[i]+") "+f;return (i===0&&elide(f))?"j'"+f:CP[i]+" "+f}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
-function form(v,p){return tense==="pc"?pc(v,p,false):tense==="fp"?fp(v,p):tense==="imp"?imp(v,p):tense==="cond"?cond(v,p):tense==="imper"?imper(v,p):C[v][p]}
+function form(v,p){return tense==="pc"?pc(v,p,false):tense==="fp"?fp(v,p):tense==="fut"?fut(v,p):tense==="imp"?imp(v,p):tense==="cond"?cond(v,p):tense==="imper"?imper(v,p):C[v][p]}
 function choices(v,p){
 var l=[],o=[];
 var q=(p+1+Math.floor(Math.random()*5))%6;
@@ -550,6 +551,7 @@ if(tense==="pc")l=[pc(v,p,false),pc(v,p,true),pc(v,q,false),pc(v,q,true)];
 else if(tense==="imp"){l=[imp(v,p)];shuf([0,1,2,3,4,5]).forEach(function(k){var f=imp(v,k);if(l.length<3&&l.indexOf(f)<0)l.push(f)});l.push(C[v][p])}
 else if(tense==="fp")l=[fp(v,p),C.aller[p]+" "+PC[v].pp,fp(v,q),C.aller[q]+" "+PC[v].pp];
 else if(tense==="cond")l=[cond(v,p),imp(v,p),cond(v,q),imp(v,q)];
+else if(tense==="fut")l=[fut(v,p),cond(v,p),fut(v,q),cond(v,q)];
 else if(tense==="imper")l=[imper(v,p)].concat(shuf([imper(v,1),imper(v,3),imper(v,4),C[v][1],v]));
 else l=C[v];
 l.forEach(function(f){if(o.indexOf(f)<0)o.push(f)});return tense==="imper"?o.slice(0,4):o;
@@ -559,23 +561,27 @@ if(tense==="pc"){if(!PC[v].e)return [pc(v,p,false)];var st=ET[p]+" "+PC[v].pp;re
 if(tense==="fp")return [fp(v,p)];
 if(tense==="imp")return [imp(v,p)];
 if(tense==="cond"){var cc=[cond(v,p)];if(v==="payer"||v==="essayer")cc.push(cc[0].replace("aier","ayer"));return cc}
+if(tense==="fut"){var fc=[fut(v,p)];if(v==="payer"||v==="essayer")fc.push(fc[0].replace("aier","ayer"));return fc}
 if(tense==="imper"){var ii=[imper(v,p)];if((v==="payer"||v==="essayer")&&p===1)ii.push(ii[0].replace("aie","aye"));return ii}
 var a=[C[v][p]];if(v==="payer"||v==="essayer")a.push(a[0].replace("aie","aye"));return a;
 }
 function full(v,p){var f=form(v,p);if(tense==="imper")return "("+P[p]+") "+f;if(p===0&&elide(f))return "j'"+f;return P[p]+" "+f}
 function parts(v,p){
 var f=form(v,p),x=X[v],d=PC[v],pcm=tense==="pc",ev;
-var imm=tense==="imp",cdm=tense==="cond",ipm=tense==="imper",fpm=tense==="fp"||imm||cdm||ipm,o=(ipm?IMPO[v]:imm?IMO[v]:FPO[v])||{};
+var imm=tense==="imp",cdm=tense==="cond",ipm=tense==="imper",ftm=tense==="fut",fpm=tense==="fp"||imm||cdm||ipm||ftm,o=(ipm?IMPO[v]:imm?IMO[v]:FPO[v])||{};
 var a=(alt>0&&ALT[v]&&!(ipm&&IMPO[v]))?ALT[v][alt-1]:null,xv=(a&&a.ev)||x[1],ob=(a&&a.ev)?a.ev.split("/")[0]:(o.en||x[1].split("/")[0]);
 var comp=(a?a.fr:(pcm&&d.fr2)?d.fr2:(fpm&&o.fr2)?o.fr2:x[0]).split("~");comp=(p>=3&&comp[1])?comp[1]:comp[0];
 if(imm){ev=o.prog!==undefined?((p===0||p===2)?"was":"were")+(o.prog?" "+o.prog:""):"used to "+ob}
 else if(cdm){ev=v==="pouvoir"?"could":v==="devoir"?"should":v==="vouloir"?"would like":"would "+ob}
 else if(ipm){ev=ob}
+else if(ftm){ev="will "+ob}
 else if(fpm){ev=BE[p]+" going to "+ob}
 else if(pcm){var e=((a&&a.past)||d.en).split("/");ev=e.length===2?((p===0||p===2)?e[0]:e[1]):e[0]}
 else{var e2=xv.split("/");ev=e2.length===3?(p===0?e2[0]:p===2?e2[2]:e2[1]):e2.length===2?(p===2?e2[1]:e2[0]):e2[0]}
 var ec=a?a.en:(pcm&&d.en2)?d.en2:(fpm&&o.en2!==undefined)?o.en2:x[2];
 if(ipm)return {pre:"",f:cap(f),post:" "+comp+" !",en:(p===3?"Let's "+ev:cap(ev))+(ec?" "+ec:"")+"!"};
+if(ftm&&(alt+p)%2===0&&v!=="être"&&!/^(un|une|des|du|de|d['\u2019])(\s|$)|^de\s|^d['\u2019]|ne\s|n['\u2019]|jamais|rien|personne|toujours|d\u00e9j\u00e0|encore/i.test(comp)){
+return {pre:FS[p]+(elide(f)?" n'":" ne "),f:f,post:" pas "+comp+".",en:ES[p]+" won't "+ob+(ec?" "+ec:"")+"."}}
 return {pre:p===0&&elide(f)?"J'":FS[p]+" ",f:f,post:" "+comp+".",en:ES[p]+" "+ev+(ec?" "+ec:"")+"."};
 }
 function putFr(el,s){el.textContent="";el.appendChild(document.createTextNode(s.pre));var em=document.createElement("em");em.textContent=s.f;el.appendChild(em);el.appendChild(document.createTextNode(s.post))}
@@ -632,7 +638,7 @@ function vPurge(keep){var n0=queue.length;queue=queue.filter(function(c){return 
 function vRetire(v,keep){if(VRET[v])return true;if(v!=="falloir"&&vActiveN()<=VMIN)return false;VRET[v]=1;vSave();vPurge(keep||null);return true}
 function vRestore(v){if(v)delete VRET[v];else{Object.keys(VRET).forEach(function(k){delete VRET[k]})}vSave()}
 function pool(){var s=$("cjSet").value,a=s==="top"?TOP:s==="irr"?irrNames:s==="er"?ER:irrNames.concat(ER),f=a.filter(function(v){return !VRET[v]});return f.length?f:a}
-var ALLT=["pres","pc","fp","imp","cond","imper"];
+var ALLT=["pres","pc","fp","fut","imp","cond","imper"];
 function deal(n){
 var src=pool();if(tsel==="imper")src=src.filter(function(v){return !IMPSKIP[v]});
 var vs=shuf(src).slice(0,n),o=Math.floor(Math.random()*ALLT.length);
@@ -711,11 +717,12 @@ var label=queue.length?"Next":"Results";
 if(mode==="choose"){$("cjNext").textContent=label;$("cjNext").style.visibility="visible"}
 else{$("cjCheck").textContent=label}
 }
-var TIPS={aux:'<span class="tp-h"><i>Avoir</i> or <i>\u00eatre</i>?</span><span class="tp-s"><span class="tp-l">Most verbs</span><span class="tp-p">take avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> mang\u00e9 \u00b7 tu <i>as</i> vu</span></span><span class="tp-s"><span class="tp-l">Reflexive verbs</span><span class="tp-p">take \u00eatre.</span><span class="tp-x" lang="fr">je me <i>suis</i> lev\u00e9</span></span><span class="tp-s"><span class="tp-l">Coming, going, changing state</span><span class="tp-p">These take \u00eatre.</span><span class="tp-x" lang="fr">aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, na\u00eetre, mourir</span></span><span class="tp-s"><span class="tp-l">Agreement</span><span class="tp-p">With \u00eatre, the participle agrees with the subject.</span><span class="tp-x" lang="fr">elle est all\u00e9<i>e</i> \u00b7 ils sont parti<i>s</i></span></span><span class="tp-s"><span class="tp-l">With a direct object</span><span class="tp-p">those verbs switch to avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> sorti les poubelles</span></span>',cond:'<span class="tp-h"><i>Conditionnel</i> or <i>imparfait</i>?</span><span class="tp-s"><span class="tp-l">The difference</span><span class="tp-p">The conditionnel has an r before the ending.</span><span class="tp-x" lang="fr">je parlais \u00b7 je parle<i>r</i>ais</span></span><span class="tp-s"><span class="tp-l">How to build it</span><span class="tp-p">Take the infinitive and add the imparfait endings.</span><span class="tp-x" lang="fr">je parler<i>ais</i>, tu parler<i>ais</i>, il parler<i>ait</i>, nous parler<i>ions</i>, vous parler<i>iez</i>, ils parler<i>aient</i></span></span><span class="tp-s"><span class="tp-l">Verbs in -re</span><span class="tp-p">drop the final e first.</span><span class="tp-x" lang="fr"><span class="nb">prendre \u2192 je prend<i>r</i>ais</span></span></span><span class="tp-s"><span class="tp-l">Irregular stems</span><span class="tp-p">A few verbs change their stem. The endings never change.</span><span class="tp-x" lang="fr"><span class="nb">\u00eatre \u2192 je <i>ser</i>ais</span> \u00b7 <span class="nb">avoir \u2192 j\u2019<i>aur</i>ais</span> \u00b7 <span class="nb">aller \u2192 j\u2019<i>ir</i>ais</span> \u00b7 <span class="nb">faire \u2192 je <i>fer</i>ais</span> \u00b7 <span class="nb">pouvoir \u2192 je <i>pourr</i>ais</span> \u00b7 <span class="nb">vouloir \u2192 je <i>voudr</i>ais</span></span></span>',fp:'<span class="tp-h"><i>Aller</i> + infinitive</span><span class="tp-s"><span class="tp-l">The rule</span><span class="tp-p">The futur proche is aller in the present, then the infinitive.</span><span class="tp-x" lang="fr">je <i>vais</i> manger \u00b7 on <i>va</i> partir</span></span><span class="tp-s"><span class="tp-l">The trap</span><span class="tp-p">For -er verbs, the infinitive and the participle sound the same. After aller, write -er.</span><span class="tp-x" lang="fr">je vais mang<i>er</i> \u00b7 j\u2019ai mang<i>\u00e9</i></span></span><span class="tp-s"><span class="tp-l">A quick test</span><span class="tp-p">Swap in a verb where you can hear the difference.</span><span class="tp-x" lang="fr">je vais <i>prendre</i>, never je vais <i>pris</i></span></span>',imper:'<span class="tp-h">The <i>imp\u00e9ratif</i></span><span class="tp-s"><span class="tp-l">No subject</span><span class="tp-p">Drop tu, nous or vous.</span><span class="tp-x" lang="fr"><i>Parle</i> ! \u00b7 <i>Parlons</i> ! \u00b7 <i>Parlez</i> !</span></span><span class="tp-s"><span class="tp-l">Verbs in -er lose the s</span><span class="tp-p">in the tu form only. Aller does the same.</span><span class="tp-x" lang="fr"><span class="nb">tu parle<i>s</i> \u2192 Parl<i>e</i> !</span> \u00b7 <span class="nb">tu va<i>s</i> \u2192 V<i>a</i> !</span></span></span><span class="tp-s"><span class="tp-l">Other verbs keep it</span><span class="tp-p"></span><span class="tp-x" lang="fr">Fini<i>s</i> ! \u00b7 Prend<i>s</i> ! \u00b7 Fai<i>s</i> !</span></span><span class="tp-s"><span class="tp-l">Four irregulars</span><span class="tp-p"></span><span class="tp-x" lang="fr"><span class="nb">\u00eatre \u2192 <i>sois</i>, soyons, soyez</span> \u00b7 <span class="nb">avoir \u2192 <i>aie</i>, ayons, ayez</span> \u00b7 <span class="nb">savoir \u2192 <i>sache</i></span> \u00b7 <span class="nb">vouloir \u2192 <i>veuille</i></span></span></span>'};
-var TIPN={aux:"avoir or \u00eatre",cond:"conditionnel or imparfait",fp:"aller plus infinitive",imper:"the imp\u00e9ratif"};
+var TIPS={fut:'<span class="tp-h"><i>Futur</i> or <i>conditionnel</i>?</span><span class="tp-s"><span class="tp-l">Same stem, different endings</span><span class="tp-p">Both are built on the infinitive. Only the ending tells them apart.</span><span class="tp-x" lang="fr">je parler<i>ai</i> \u00b7 je parler<i>ais</i></span></span><span class="tp-s"><span class="tp-l">Futur simple</span><span class="tp-p">will: the endings of avoir.</span><span class="tp-x" lang="fr">je parler<i>ai</i>, tu parler<i>as</i>, il parler<i>a</i>, nous parler<i>ons</i>, vous parler<i>ez</i>, ils parler<i>ont</i></span></span><span class="tp-s"><span class="tp-l">Conditionnel</span><span class="tp-p">would: the endings of the imparfait.</span><span class="tp-x" lang="fr">je parler<i>ais</i>, tu parler<i>ais</i>, il parler<i>ait</i>, nous parler<i>ions</i>, vous parler<i>iez</i>, ils parler<i>aient</i></span></span><span class="tp-s"><span class="tp-l">In Quebec speech</span><span class="tp-p">The futur simple is rare, except after a negative and in set phrases.</span><span class="tp-x" lang="fr"><span class="nb">je le ferai <i>pas</i></span> \u00b7 <span class="nb">on verra</span></span></span>',aux:'<span class="tp-h"><i>Avoir</i> or <i>\u00eatre</i>?</span><span class="tp-s"><span class="tp-l">Most verbs</span><span class="tp-p">take avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> mang\u00e9 \u00b7 tu <i>as</i> vu</span></span><span class="tp-s"><span class="tp-l">Reflexive verbs</span><span class="tp-p">take \u00eatre.</span><span class="tp-x" lang="fr">je me <i>suis</i> lev\u00e9</span></span><span class="tp-s"><span class="tp-l">Coming, going, changing state</span><span class="tp-p">These take \u00eatre.</span><span class="tp-x" lang="fr">aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, na\u00eetre, mourir</span></span><span class="tp-s"><span class="tp-l">Agreement</span><span class="tp-p">With \u00eatre, the participle agrees with the subject.</span><span class="tp-x" lang="fr">elle est all\u00e9<i>e</i> \u00b7 ils sont parti<i>s</i></span></span><span class="tp-s"><span class="tp-l">With a direct object</span><span class="tp-p">those verbs switch to avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> sorti les poubelles</span></span>',cond:'<span class="tp-h"><i>Conditionnel</i> or <i>imparfait</i>?</span><span class="tp-s"><span class="tp-l">The difference</span><span class="tp-p">The conditionnel has an r before the ending.</span><span class="tp-x" lang="fr">je parlais \u00b7 je parle<i>r</i>ais</span></span><span class="tp-s"><span class="tp-l">How to build it</span><span class="tp-p">Take the infinitive and add the imparfait endings.</span><span class="tp-x" lang="fr">je parler<i>ais</i>, tu parler<i>ais</i>, il parler<i>ait</i>, nous parler<i>ions</i>, vous parler<i>iez</i>, ils parler<i>aient</i></span></span><span class="tp-s"><span class="tp-l">Verbs in -re</span><span class="tp-p">drop the final e first.</span><span class="tp-x" lang="fr"><span class="nb">prendre \u2192 je prend<i>r</i>ais</span></span></span><span class="tp-s"><span class="tp-l">Irregular stems</span><span class="tp-p">A few verbs change their stem. The endings never change.</span><span class="tp-x" lang="fr"><span class="nb">\u00eatre \u2192 je <i>ser</i>ais</span> \u00b7 <span class="nb">avoir \u2192 j\u2019<i>aur</i>ais</span> \u00b7 <span class="nb">aller \u2192 j\u2019<i>ir</i>ais</span> \u00b7 <span class="nb">faire \u2192 je <i>fer</i>ais</span> \u00b7 <span class="nb">pouvoir \u2192 je <i>pourr</i>ais</span> \u00b7 <span class="nb">vouloir \u2192 je <i>voudr</i>ais</span></span></span>',fp:'<span class="tp-h"><i>Aller</i> + infinitive</span><span class="tp-s"><span class="tp-l">The rule</span><span class="tp-p">The futur proche is aller in the present, then the infinitive.</span><span class="tp-x" lang="fr">je <i>vais</i> manger \u00b7 on <i>va</i> partir</span></span><span class="tp-s"><span class="tp-l">The trap</span><span class="tp-p">For -er verbs, the infinitive and the participle sound the same. After aller, write -er.</span><span class="tp-x" lang="fr">je vais mang<i>er</i> \u00b7 j\u2019ai mang<i>\u00e9</i></span></span><span class="tp-s"><span class="tp-l">A quick test</span><span class="tp-p">Swap in a verb where you can hear the difference.</span><span class="tp-x" lang="fr">je vais <i>prendre</i>, never je vais <i>pris</i></span></span>',imper:'<span class="tp-h">The <i>imp\u00e9ratif</i></span><span class="tp-s"><span class="tp-l">No subject</span><span class="tp-p">Drop tu, nous or vous.</span><span class="tp-x" lang="fr"><i>Parle</i> ! \u00b7 <i>Parlons</i> ! \u00b7 <i>Parlez</i> !</span></span><span class="tp-s"><span class="tp-l">Verbs in -er lose the s</span><span class="tp-p">in the tu form only. Aller does the same.</span><span class="tp-x" lang="fr"><span class="nb">tu parle<i>s</i> \u2192 Parl<i>e</i> !</span> \u00b7 <span class="nb">tu va<i>s</i> \u2192 V<i>a</i> !</span></span></span><span class="tp-s"><span class="tp-l">Other verbs keep it</span><span class="tp-p"></span><span class="tp-x" lang="fr">Fini<i>s</i> ! \u00b7 Prend<i>s</i> ! \u00b7 Fai<i>s</i> !</span></span><span class="tp-s"><span class="tp-l">Four irregulars</span><span class="tp-p"></span><span class="tp-x" lang="fr"><span class="nb">\u00eatre \u2192 <i>sois</i>, soyons, soyez</span> \u00b7 <span class="nb">avoir \u2192 <i>aie</i>, ayons, ayez</span> \u00b7 <span class="nb">savoir \u2192 <i>sache</i></span> \u00b7 <span class="nb">vouloir \u2192 <i>veuille</i></span></span></span>'};
+var TIPN={fut:"futur or conditionnel",aux:"avoir or \u00eatre",cond:"conditionnel or imparfait",fp:"aller plus infinitive",imper:"the imp\u00e9ratif"};
 function tipKey(v,p,ans){var a=norm(ans).replace(/[!.?]+$/,"").replace(/\s+/g," ").trim(),w=a.split(" "),k;
 if(tense==="pc"){return w.length>1&&(PC[v].e?AV:ET).map(norm).indexOf(w[0])>=0?"aux":null}
 if(tense==="cond"){for(k=0;k<6;k++)if(a===norm(imp(v,k)))return "cond";return null}
+if(tense==="fut"){for(k=0;k<6;k++)if(a===norm(cond(v,k)))return "fut";return null}
 if(tense==="fp"){if(w.length>1&&C.aller.map(norm).indexOf(w[0])>=0){var rest=w.slice(1).join(" "),pp=norm(PC[v].pp);if(rest!==norm(v)&&(rest===pp||rest===pp+"e"||rest===pp+"s"||rest===pp+"es"))return "fp"}return null}
 if(tense==="imper"){if(/^\s*(tu|nous|vous)\s/i.test(ans))return "imper";var t2=norm(C[v][1]);if(a===t2&&t2!==norm(imper(v,1)))return "imper";return null}
 return null}
@@ -797,13 +804,13 @@ c.addEventListener("click",function(){if(!arm&&window.QF&&window.QF.busy()&&!c.c
 })();
 $("cjYes").onclick=retry;
 $("cjNo").onclick=function(){$("cjRetry").style.display="none";$("cjRestart").style.display="block"};
-var FALLOIR={pres:"il faut",pc:"il a fallu",fp:"il va falloir",imp:"il fallait",cond:"il faudrait",imper:"(not used)"},sheetAt=0;
+var FALLOIR={pres:"il faut",pc:"il a fallu",fp:"il va falloir",fut:"il faudra",imp:"il fallait",cond:"il faudrait",imper:"(not used)"},sheetAt=0;
 function allForms(v,t){var old=tense,o=[];tense=t;if(t==="imper"&&IMPNONE[v])o=["(not used)"];else PS().forEach(function(i){o.push(line(v,i))});tense=old;return o}
 function openSheet(v,en){
 var c=$("vCard");c.textContent="";
 var h=document.createElement("h2");h.lang="fr";h.textContent=v;c.appendChild(h);
 var m=document.createElement("p");m.className="m";m.textContent=en;c.appendChild(m);
-["pres","fp","pc","imp","cond","imper"].forEach(function(t){
+["pres","fp","fut","pc","imp","cond","imper"].forEach(function(t){
 var l=document.createElement("div");l.className="tn";l.textContent=TN[t];c.appendChild(l);
 var g=document.createElement("div");g.className="g";g.lang="fr";
 (v==="falloir"?[FALLOIR[t]]:allForms(v,t)).forEach(function(f){var d=document.createElement("div");d.textContent=f;g.appendChild(d)});
