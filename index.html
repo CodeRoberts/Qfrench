@@ -481,6 +481,9 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcTip .tipico.cap svg{width:17px;height:17px;margin-top:-1px}
 #fcTip .tipico.cap svg path{fill:var(--page)}
 #libSheet{z-index:58}
+.tipb{display:inline-block;background:none;border:0;box-shadow:none;border-radius:0;min-height:0;margin:0 0 0 6px;padding:2px 6px;vertical-align:-6px;color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:tipIn .35s ease both}
+.tipb svg{width:22px;height:22px;display:block}
+@keyframes tipIn{from{opacity:0;transform:scale(.5)}60%{transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
 #navRow,#nNavRow{flex-wrap:wrap;row-gap:0;border-bottom:0;margin-bottom:8px}
 .sectag{order:99;flex:0 0 100%;margin:0;border-top:1px solid var(--hair);padding:4px 0 4px;text-align:center;font-family:var(--study);font-style:italic;font-size:13px;line-height:1.2;color:var(--nav-on)}
 </style>
@@ -670,7 +673,8 @@ shuf(forms).forEach(function(f){var b=document.createElement("button");b.classNa
 b.onclick=function(){if(locked)return;locked=true;var ok=f===good;
 Array.prototype.forEach.call(box.children,function(c){if(c.textContent===good)c.classList.add("okb")});
 if(!ok)b.classList.add("badb");
-grade(ok,"")};
+var auxMiss=!ok&&tense==="pc"&&(PC[v].e?AV:ET).indexOf(f.split(" ")[0])>=0;
+grade(ok,"");if(auxMiss)auxTip()};
 box.appendChild(b)})
 }else{
 $("cjIn").value="";$("cjIn").readOnly=false;$("cjErr").textContent="";$("cjCheck").textContent="Check";
@@ -696,6 +700,12 @@ var label=queue.length?"Next":"Results";
 if(mode==="choose"){$("cjNext").textContent=label;$("cjNext").style.visibility="visible"}
 else{$("cjCheck").textContent=label}
 }
+var AUXTIP="Avoir or \u00eatre?\n\nMost verbs take avoir:\nj\u2019ai mang\u00e9, tu as vu\n\n\u00catre is for two groups.\n\nReflexive verbs:\nje me suis lev\u00e9\n\nVerbs of coming, going and changing state:\naller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, na\u00eetre, mourir\n\nWith \u00eatre, the participle agrees with the subject:\nelle est all\u00e9e, ils sont partis\n\nWith a direct object, these verbs switch to avoir:\nj\u2019ai sorti les poubelles";
+function auxTip(){var b=document.createElement("button");b.type="button";b.className="tipb";b.setAttribute("aria-label","Tip: avoir or \u00eatre");
+b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7-.7.7"/><path d="M9 16a5 5 0 1 1 6 0 3.5 3.5 0 0 0-1 3 2 2 0 0 1-4 0 3.5 3.5 0 0 0-1-3"/><path d="M9.7 17h4.6"/></svg>';
+b.onclick=function(e){e.stopPropagation();if(window.QFsoon)window.QFsoon(AUXTIP,true)};
+b.addEventListener("pointerdown",function(e){e.stopPropagation()});
+$("cjFb").appendChild(b)}
 function check(){
 var raw=$("cjIn").value;
 if(!raw.trim()){$("cjErr").textContent="Enter an answer first";return}
