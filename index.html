@@ -30,7 +30,7 @@ main{max-width:480px;margin:0 auto;padding:10px 14px 14px}
 </head>
 <body>
 <main>
-<div id="navRow"><div class="modes" id="nav" role="group" aria-label="Mode">
+<div id="navRow"><p class="sectag" id="vTag">verbes québécois</p><div class="modes" id="nav" role="group" aria-label="Mode">
 <button id="navList">List</button>
 <button id="cjChoose" class="on">Choose</button>
 <button id="cjType">Write</button>
@@ -481,6 +481,8 @@ h1{text-wrap:balance;margin:2px 0 0}
 #fcTip .tipico.cap svg{width:17px;height:17px;margin-top:-1px}
 #fcTip .tipico.cap svg path{fill:var(--page)}
 #libSheet{z-index:58}
+#navRow,#nNavRow{flex-wrap:wrap;row-gap:0;border-bottom:0;margin-bottom:8px}
+.sectag{order:99;flex:0 0 100%;margin:0;border-top:1px solid var(--hair);padding:4px 0 4px;text-align:center;font-family:var(--study);font-style:italic;font-size:13px;line-height:1.2;color:var(--nav-on)}
 </style>
 <p id="offl" style="font-family:var(--ui);font-size:12px;color:var(--nav);text-align:center;margin:0;padding:0"></p>
 </main>
@@ -1393,6 +1395,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 #nNavRow.inlist #voiceBtnTop{visibility:hidden}
 #nNav{padding:0 4px 0 6px}
 #nNav.few{justify-content:flex-start;gap:34px}
+#nApp #nNavRow{flex-wrap:wrap;row-gap:0;border-bottom:0;margin-bottom:8px}
 #nInner>#storiesV{padding-top:2px}
 #nNav button[hidden]{display:none}
 #nRevV{padding-top:14px}
@@ -1536,7 +1539,7 @@ box.insertBefore(h,box.firstChild)}})();</script>
 #nfWrap{display:block}
 </style>
 <div id="nApp" hidden><div id="nInner">
-<div id="nNavRow"><button id="nHome" type="button" aria-label="Home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg></button><div id="nNav"><button data-n="List" class="on">List</button><button data-n="Choose">Choose</button><button data-n="Write">Write</button><button data-n="Review">Review</button><button data-n="Read">Read</button></div></div>
+<div id="nNavRow"><button id="nHome" type="button" aria-label="Home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2"/><path d="M5 8v8.5h3.6v-4.6h2.8v4.6H15V8"/></svg></button><div id="nNav"><button data-n="List" class="on">List</button><button data-n="Choose">Choose</button><button data-n="Write">Write</button><button data-n="Review">Review</button><button data-n="Read">Read</button></div><p class="sectag" id="nTag">noms québécois</p></div>
 <div id="nListV"><div class="nsides"><span>Order in</span><span><button id="nOrdFr" type="button" class="on">French</button><button id="nOrdEn" type="button">English</button></span></div>
 <div class="nsides" id="nWhich"><span><button id="nWAll" type="button" class="on">all</button><button id="nWAct" type="button">active</button><button id="nWLrn" type="button">learned</button></span></div>
 <p id="nHint">Tap a noun to see it in English</p>
@@ -1762,7 +1765,7 @@ retired={};try{var rv=JSON.parse(localStorage.getItem("qf-"+K+"retired")||"[]");
 stack=[];try{var sv=JSON.parse(localStorage.getItem("qf-"+K+"stack")||"[]");if(Array.isArray(sv))stack=sv.filter(function(w){return by[w]&&!retired[w]})}catch(e){}
 queue=[];mainQ=null;inStack=false;hist=[];qdone=true;
 var shown=0;Array.prototype.forEach.call(document.querySelectorAll("#nNav button"),function(b){var on=!!S.tabs[b.getAttribute("data-n")];b.hidden=!on;if(on)shown++});
-$("nNav").classList.toggle("few",shown<4);$("nqIn").placeholder=name==="nouns"?"le, la or l’ + the noun":"the "+LABEL;$("nRule").hidden=name!=="adjectives"}
+$("nNav").classList.toggle("few",shown<4);$("nTag").textContent=name==="nouns"?"noms québécois":name==="adjectives"?"adjectifs québécois":"adverbes québécois";$("nqIn").placeholder=name==="nouns"?"le, la or l’ + the noun":"the "+LABEL;$("nRule").hidden=name!=="adjectives"}
 $("nRuleB").onclick=function(){if(window.QFsoon)window.QFsoon("Most adjectives become adverbs by adding ‑ment to the feminine form:\nlente → lentement\nheureuse → heureusement\n\nIf the masculine ends in a vowel, add ‑ment to that instead:\nvrai → vraiment\npoli → poliment\n\n‑ant becomes ‑amment, and ‑ent becomes ‑emment:\nconstant → constamment\névident → évidemment\n\nA few are irregular:\ngentil → gentiment\nbref → brièvement",true)};
 loadSet("nouns");
 window.QFnouns={open:function(k,set){loadSet(set||"nouns");borrow(true);app.hidden=false;go(k||"List");var nh=$("nNavRow").offsetHeight;if(nh)$("nAlpha").style.top=(nh-1)+"px"},close:function(){if(app.hidden)return;if(window.QF)window.QF.hush();readHome();app.hidden=true;borrow(false)},go:go,has:function(set,k){return !!(SETS[set]&&SETS[set].tabs[k])}};
