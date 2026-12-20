@@ -488,8 +488,10 @@ h1{text-wrap:balance;margin:2px 0 0}
 #soonCard .tp-s{border-top:1px solid var(--hair);margin-top:13px;padding-top:12px}
 #soonCard .tp-l{font-family:var(--ui);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--nav-on);margin:0 0 3px}
 #soonCard .tp-p{font-family:var(--ui);font-size:13.5px;line-height:1.4;color:var(--text2);margin:0 0 3px}
+#soonCard.tip span.tp-p:empty{display:none}
 #soonCard .tp-x{font-family:var(--study);font-size:17px;line-height:1.4;color:var(--text)}
 #soonCard .tp-x i{color:var(--accent)}
+#soonCard .tp-x .nb{white-space:nowrap}
 .tipb{display:inline-block;background:none;border:0;box-shadow:none;border-radius:0;min-height:0;margin:0 0 0 6px;padding:2px 6px;vertical-align:-6px;color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:tipIn .35s ease both}
 .tipb svg{width:22px;height:22px;display:block}
 @keyframes tipIn{from{opacity:0;transform:scale(.5)}60%{transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
@@ -682,8 +684,8 @@ shuf(forms).forEach(function(f){var b=document.createElement("button");b.classNa
 b.onclick=function(){if(locked)return;locked=true;var ok=f===good;
 Array.prototype.forEach.call(box.children,function(c){if(c.textContent===good)c.classList.add("okb")});
 if(!ok)b.classList.add("badb");
-var auxMiss=!ok&&tense==="pc"&&(PC[v].e?AV:ET).indexOf(f.split(" ")[0])>=0;
-grade(ok,"");if(auxMiss)auxTip()};
+var tk=ok?null:tipKey(v,p,f);
+grade(ok,"");if(tk)showTip(tk)};
 box.appendChild(b)})
 }else{
 $("cjIn").value="";$("cjIn").readOnly=false;$("cjErr").textContent="";$("cjCheck").textContent="Check";
@@ -709,10 +711,17 @@ var label=queue.length?"Next":"Results";
 if(mode==="choose"){$("cjNext").textContent=label;$("cjNext").style.visibility="visible"}
 else{$("cjCheck").textContent=label}
 }
-var AUXTIP='<span class="tp-h"><i>Avoir</i> or <i>\u00eatre</i>?</span><span class="tp-s"><span class="tp-l">Most verbs</span><span class="tp-p">take avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> mang\u00e9 \u00b7 tu <i>as</i> vu</span></span><span class="tp-s"><span class="tp-l">Reflexive verbs</span><span class="tp-p">take \u00eatre.</span><span class="tp-x" lang="fr">je me <i>suis</i> lev\u00e9</span></span><span class="tp-s"><span class="tp-l">Coming, going, changing state</span><span class="tp-p">These take \u00eatre.</span><span class="tp-x" lang="fr">aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, na\u00eetre, mourir</span></span><span class="tp-s"><span class="tp-l">Agreement</span><span class="tp-p">With \u00eatre, the participle agrees with the subject.</span><span class="tp-x" lang="fr">elle est all\u00e9<i>e</i> \u00b7 ils sont parti<i>s</i></span></span><span class="tp-s"><span class="tp-l">With a direct object</span><span class="tp-p">those verbs switch to avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> sorti les poubelles</span></span>';
-function auxTip(){var b=document.createElement("button");b.type="button";b.className="tipb";b.setAttribute("aria-label","Tip: avoir or \u00eatre");
+var TIPS={aux:'<span class="tp-h"><i>Avoir</i> or <i>\u00eatre</i>?</span><span class="tp-s"><span class="tp-l">Most verbs</span><span class="tp-p">take avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> mang\u00e9 \u00b7 tu <i>as</i> vu</span></span><span class="tp-s"><span class="tp-l">Reflexive verbs</span><span class="tp-p">take \u00eatre.</span><span class="tp-x" lang="fr">je me <i>suis</i> lev\u00e9</span></span><span class="tp-s"><span class="tp-l">Coming, going, changing state</span><span class="tp-p">These take \u00eatre.</span><span class="tp-x" lang="fr">aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, na\u00eetre, mourir</span></span><span class="tp-s"><span class="tp-l">Agreement</span><span class="tp-p">With \u00eatre, the participle agrees with the subject.</span><span class="tp-x" lang="fr">elle est all\u00e9<i>e</i> \u00b7 ils sont parti<i>s</i></span></span><span class="tp-s"><span class="tp-l">With a direct object</span><span class="tp-p">those verbs switch to avoir.</span><span class="tp-x" lang="fr">j\u2019<i>ai</i> sorti les poubelles</span></span>',cond:'<span class="tp-h"><i>Conditionnel</i> or <i>imparfait</i>?</span><span class="tp-s"><span class="tp-l">The difference</span><span class="tp-p">The conditionnel has an r before the ending.</span><span class="tp-x" lang="fr">je parlais \u00b7 je parle<i>r</i>ais</span></span><span class="tp-s"><span class="tp-l">How to build it</span><span class="tp-p">Take the infinitive and add the imparfait endings.</span><span class="tp-x" lang="fr">je parler<i>ais</i>, tu parler<i>ais</i>, il parler<i>ait</i>, nous parler<i>ions</i>, vous parler<i>iez</i>, ils parler<i>aient</i></span></span><span class="tp-s"><span class="tp-l">Verbs in -re</span><span class="tp-p">drop the final e first.</span><span class="tp-x" lang="fr"><span class="nb">prendre \u2192 je prend<i>r</i>ais</span></span></span><span class="tp-s"><span class="tp-l">Irregular stems</span><span class="tp-p">A few verbs change their stem. The endings never change.</span><span class="tp-x" lang="fr"><span class="nb">\u00eatre \u2192 je <i>ser</i>ais</span> \u00b7 <span class="nb">avoir \u2192 j\u2019<i>aur</i>ais</span> \u00b7 <span class="nb">aller \u2192 j\u2019<i>ir</i>ais</span> \u00b7 <span class="nb">faire \u2192 je <i>fer</i>ais</span> \u00b7 <span class="nb">pouvoir \u2192 je <i>pourr</i>ais</span> \u00b7 <span class="nb">vouloir \u2192 je <i>voudr</i>ais</span></span></span>',fp:'<span class="tp-h"><i>Aller</i> + infinitive</span><span class="tp-s"><span class="tp-l">The rule</span><span class="tp-p">The futur proche is aller in the present, then the infinitive.</span><span class="tp-x" lang="fr">je <i>vais</i> manger \u00b7 on <i>va</i> partir</span></span><span class="tp-s"><span class="tp-l">The trap</span><span class="tp-p">For -er verbs, the infinitive and the participle sound the same. After aller, write -er.</span><span class="tp-x" lang="fr">je vais mang<i>er</i> \u00b7 j\u2019ai mang<i>\u00e9</i></span></span><span class="tp-s"><span class="tp-l">A quick test</span><span class="tp-p">Swap in a verb where you can hear the difference.</span><span class="tp-x" lang="fr">je vais <i>prendre</i>, never je vais <i>pris</i></span></span>',imper:'<span class="tp-h">The <i>imp\u00e9ratif</i></span><span class="tp-s"><span class="tp-l">No subject</span><span class="tp-p">Drop tu, nous or vous.</span><span class="tp-x" lang="fr"><i>Parle</i> ! \u00b7 <i>Parlons</i> ! \u00b7 <i>Parlez</i> !</span></span><span class="tp-s"><span class="tp-l">Verbs in -er lose the s</span><span class="tp-p">in the tu form only. Aller does the same.</span><span class="tp-x" lang="fr"><span class="nb">tu parle<i>s</i> \u2192 Parl<i>e</i> !</span> \u00b7 <span class="nb">tu va<i>s</i> \u2192 V<i>a</i> !</span></span></span><span class="tp-s"><span class="tp-l">Other verbs keep it</span><span class="tp-p"></span><span class="tp-x" lang="fr">Fini<i>s</i> ! \u00b7 Prend<i>s</i> ! \u00b7 Fai<i>s</i> !</span></span><span class="tp-s"><span class="tp-l">Four irregulars</span><span class="tp-p"></span><span class="tp-x" lang="fr"><span class="nb">\u00eatre \u2192 <i>sois</i>, soyons, soyez</span> \u00b7 <span class="nb">avoir \u2192 <i>aie</i>, ayons, ayez</span> \u00b7 <span class="nb">savoir \u2192 <i>sache</i></span> \u00b7 <span class="nb">vouloir \u2192 <i>veuille</i></span></span></span>'};
+var TIPN={aux:"avoir or \u00eatre",cond:"conditionnel or imparfait",fp:"aller plus infinitive",imper:"the imp\u00e9ratif"};
+function tipKey(v,p,ans){var a=norm(ans).replace(/[!.?]+$/,"").replace(/\s+/g," ").trim(),w=a.split(" "),k;
+if(tense==="pc"){return w.length>1&&(PC[v].e?AV:ET).map(norm).indexOf(w[0])>=0?"aux":null}
+if(tense==="cond"){for(k=0;k<6;k++)if(a===norm(imp(v,k)))return "cond";return null}
+if(tense==="fp"){if(w.length>1&&C.aller.map(norm).indexOf(w[0])>=0){var rest=w.slice(1).join(" "),pp=norm(PC[v].pp);if(rest!==norm(v)&&(rest===pp||rest===pp+"e"||rest===pp+"s"||rest===pp+"es"))return "fp"}return null}
+if(tense==="imper"){if(/^\s*(tu|nous|vous)\s/i.test(ans))return "imper";var t2=norm(C[v][1]);if(a===t2&&t2!==norm(imper(v,1)))return "imper";return null}
+return null}
+function showTip(key){var b=document.createElement("button");b.type="button";b.className="tipb";b.setAttribute("aria-label","Tip: "+TIPN[key]);
 b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .208a6 6 0 0 1-5.012-2.7A69.74 69.74 0 0 1 7 19c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022 1.867 1.867 0 0 1 2.28.28L8 13"/></svg>';
-b.onclick=function(e){e.stopPropagation();if(window.QFsoon)window.QFsoon(AUXTIP,true,true)};
+b.onclick=function(e){e.stopPropagation();if(window.QFsoon)window.QFsoon(TIPS[key],true,true)};
 b.addEventListener("pointerdown",function(e){e.stopPropagation()});
 $("cjFb").appendChild(b)}
 function check(){
@@ -723,7 +732,8 @@ var acc=accept(v,p);
 var ok=acc.some(function(a){return norm(a)===norm(raw)});
 var exact=acc.some(function(a){return raw.toLowerCase().indexOf(a)>=0});
 locked=true;$("cjIn").readOnly=true;try{$("cjIn").blur()}catch(e){}
-grade(ok,ok&&!exact?"Correct, but watch the accents":"");
+var tk=ok?null:tipKey(v,p,raw);
+grade(ok,ok&&!exact?"Correct, but watch the accents":"");if(tk)showTip(tk);
 }
 function capUI(){var on=!!VRET[curV],b=$("cjCap"),tx=$("cjCapT");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Learned. Tap to bring this verb back":"Mark as learned");tx.textContent=on?"learned":"mark as learned";tx.classList.toggle("on",on);
 if(!locked&&queue.length&&mode!=="flash"){if(mode==="choose")$("cjNext").style.visibility=on?"visible":"hidden";else $("cjCheck").textContent=on?"Next":"Check"}}
