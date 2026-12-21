@@ -1,12 +1,18 @@
 # Qfrench
 
-A small web app for practising French, with a focus on Montreal French.
+A small web app for practising French, with a focus on Montreal and Quebec French.
 
-- **List**: about 100 common verbs with their conjugations in six tenses and moods
-- **Choose** and **Type**: conjugation quizzes
-- **Cards**: flip cards with sample sentences
-- **Stories**: short Montreal stories with paragraph-by-paragraph English and a quiz
+Four categories, each with the same five sections:
 
-It works offline once it has been opened in a browser, and can be added to a phone's Home Screen.
+- **Verbs**: 100 common verbs in seven tenses and moods
+- **Nouns**: 655 common nouns
+- **Adjectives**: 247 common adjectives, drilled for agreement
+- **Adverbs**: 90 common adverbs
 
-This is the self-hosted copy. Voices come from the device, and the story list is fixed.
+- **List**: browse the words
+- **Choose**: pick an answer
+- **Write**: type an answer
+- **Drill**: flip cards with example sentences
+- **Read**: short Montreal stories with paragraph-by-paragraph English and a quiz
+
+It works offline once it has been opened in a browser, and can be added to a phone's Home Screen. Voices come from the device.
